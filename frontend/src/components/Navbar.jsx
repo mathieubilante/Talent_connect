@@ -6,6 +6,7 @@ import ThemeToggle from "./ThemeSwitcher.jsx";
 import Avatar from "./Avatar.jsx";
 import LangSwitch from "./LangSwitch.jsx";
 import NotifBell from "./NotifBell.jsx";
+import MobileMenu from "./MobileMenu.jsx";
 import { t } from "../i18n.js";
 
 const MENU = {
@@ -22,6 +23,7 @@ export default function Navbar() {
   const [menu, setMenu] = useState(false);
   const [me, setMe] = useState(null);
   const [open, setOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     setMenu(false);
@@ -36,10 +38,12 @@ export default function Navbar() {
   const cls = (to) => (current === to || (to === "/companies" && pathname.startsWith("/companies")) ? "active" : "");
 
   return (
+    <>
+    {mobileOpen && <MobileMenu role={role} onClose={() => setMobileOpen(false)} onLogout={() => { setMobileOpen(false); logout(); }} />}
     <header className="topbar">
       <div className="topbar-in">
         <Link to="/" className="brand"><img src="/favicon.svg" alt="" /> Talent<span>Connect</span></Link>
-        <button className="burger" onClick={() => setOpen(!open)} aria-label="Menu">☰</button>
+        <button className="burger" onClick={() => setMobileOpen(true)} aria-label={t("mm_title")}>☰</button>
         <nav className={`links ${open ? "open" : ""}`}>
           <Link to="/offers?offer_type=emploi" className={cls("/offers?offer_type=emploi")}>{t("nav_jobs")}</Link>
           <Link to="/offers?offer_type=stage" className={cls("/offers?offer_type=stage")}>{t("nav_internships")}</Link>
@@ -81,5 +85,6 @@ export default function Navbar() {
         </div>
       </div>
     </header>
+    </>
   );
 }

@@ -7,6 +7,7 @@ import MatchBar from "../components/MatchBar.jsx";
 import OfferCard from "../components/OfferCard.jsx";
 import ProfileHeader from "../components/ProfileHeader.jsx";
 import Conversation from "../components/Conversation.jsx";
+import SkillPicker from "../components/SkillPicker.jsx";
 
 const STATUS_KEY = { recue: "status_new", preselectionnee: "status_pre", entretien: "status_interview", acceptee: "status_accepted", refusee: "status_refused" };
 const FIELDS = ["skills", "cv_path"];
@@ -78,6 +79,7 @@ export default function CandidateSpace() {
           </div>
           <label>Compétences (séparées par des virgules)
             <input value={profile.skills} onChange={set("skills")} placeholder="python, sql, react" />
+            <SkillPicker value={profile.skills} onChange={(v) => setProfile({ ...profile, skills: v })} />
           </label>
           <label>CV (PDF, 5 Mo max) — l'IA en extrait vos compétences
             <input type="file" accept="application/pdf" onChange={uploadCv} />

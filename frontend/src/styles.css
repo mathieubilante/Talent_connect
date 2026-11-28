@@ -560,3 +560,19 @@ table { max-width:100%; }
   .btn, .btn-outline, .btn-light, .theme-btn, .lang-switch, .bell, button.link { min-height:44px; }
   input, select, textarea { min-height:44px; font-size:16px; }
 }
+
+
+/* Menu plein écran sur téléphone (v1.1) */
+.mm-overlay { position:fixed; inset:0; z-index:200; background:var(--bg); overflow-y:auto; padding:16px 16px 40px; box-sizing:border-box; }
+.mm-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; font-size:1.2rem; }
+.mm-close { background:var(--card); border:0; border-radius:999px; width:40px; height:40px; font-size:1.1rem; cursor:pointer; }
+.mm-section { margin-bottom:18px; }
+.mm-section h4 { margin:0 0 8px; color:var(--muted); font-size:.85rem; text-transform:uppercase; letter-spacing:.04em; }
+.mm-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.mm-tile { background:var(--card); color:var(--text); border-radius:14px; padding:14px 10px; display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; text-decoration:none; font-weight:600; font-size:.92rem; box-shadow:0 1px 4px rgba(20,40,60,.07); }
+.mm-ico { font-size:1.6rem; }
+.mm-settings { display:flex; gap:10px; flex-wrap:wrap; }
+.skill-picker { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 12px; }
+.skill-chip { border:1px solid var(--line, #d7e2dd); background:var(--card); color:var(--text); border-radius:999px; padding:4px 10px; font-size:.82rem; cursor:pointer; }
+.skill-chip.on { background:#0b6b62; color:#fff; border-color:#0b6b62; }
+@media (min-width:900px) { .mm-overlay { display:none; } }

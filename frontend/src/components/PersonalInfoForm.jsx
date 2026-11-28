@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import api, { errorMessage } from "../api";
 import Avatar from "./Avatar.jsx";
+import { SCHOOLS, ACTIVITIES } from "./suggestions.js";
 
 /* Informations personnelles du candidat : UN seul formulaire, utilisé à l'inscription (complétion)
    et dans Mon compte (modification). Téléphone retiré de la plateforme. */
@@ -77,10 +78,12 @@ export default function PersonalInfoForm({ onSaved }) {
           </label>
         </div>
         <label>Établissement où vous étudiez *
-          <input value={form.school} onChange={set("school")} placeholder="ex. École Nationale Polytechnique" required />
+          <input list="liste-etablissements" value={form.school} onChange={set("school")} placeholder="ex. École Nationale Polytechnique" required />
+          <datalist id="liste-etablissements">{SCHOOLS.map((x) => <option key={x} value={x} />)}</datalist>
         </label>
         <label>Ce que vous faites *
-          <input value={form.occupation} onChange={set("occupation")} placeholder="ex. Étudiant en génie logiciel, comptable, développeur…" required />
+          <input list="liste-activites" value={form.occupation} onChange={set("occupation")} placeholder="ex. Étudiant(e), comptable, développeur…" required />
+          <datalist id="liste-activites">{ACTIVITIES.map((x) => <option key={x} value={x} />)}</datalist>
         </label>
         {error && <p className="error">{error}</p>}
         {info && <p className="info">{info}</p>}
