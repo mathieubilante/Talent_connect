@@ -47,6 +47,9 @@ export default function Account() {
 
       <div className="card">
         <h3>{t("ac_follow")}</h3>
+        {info.trial_ends_at && info.status !== "active" && (
+          <p className="info small">{t("ac_trial_until")} {new Date(info.trial_ends_at).toLocaleDateString(["fr","en","ar"].includes(localStorage.getItem("lang")) ? localStorage.getItem("lang") : "fr")}</p>
+        )}
         <ol className="stepper">
           {steps.map((st, i) => (
             <li key={st.label} className={st.failed ? "failed" : st.done ? "done" : i === current ? "current" : ""}>
@@ -64,7 +67,7 @@ export default function Account() {
         <h3>{t("ac_history")}</h3>
         {history.length === 0 ? <p className="muted">{t("ac_no_login")}</p> : (
           <div className="scroll"><table>
-            <thead><tr><th>{t("ac_datetime")}</th><th>{t("ac_ip")}</th><th>{t("ac_device")}</th><th>{t("ac_trial")}</th></tr></thead>
+            <thead><tr><th>{t("ac_datetime")}</th><th>{t("ac_ip")}</th><th>{t("ac_device")}</th></tr></thead>
             <tbody>{history.map((h, i) => (
               <tr key={i}><td>{new Date(h.logged_at + "Z").toLocaleString("fr-FR")}</td><td>{h.ip_address || "—"}</td>
                 <td>{(h.user_agent || "—").slice(0, 60)}</td><td>{h.counted ? "compté" : "—"}</td></tr>))}</tbody>

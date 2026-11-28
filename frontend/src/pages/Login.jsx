@@ -64,7 +64,7 @@ export default function Login() {
       if (!googleRef.current || !window.google?.accounts?.id) return;
       window.google.accounts.id.initialize({ client_id: googleId, callback: onGoogle });
       googleRef.current.innerHTML = "";
-      window.google.accounts.id.renderButton(googleRef.current, { theme: "outline", size: "large", width: 320, text: "continue_with", locale: "fr" });
+      window.google.accounts.id.renderButton(googleRef.current, { theme: "outline", size: "large", width: Math.min(320, googleRef.current.offsetWidth || 320), text: "continue_with", locale: "fr" });
     };
     if (window.google?.accounts?.id) {
       init();

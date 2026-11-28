@@ -5,6 +5,7 @@ import { InstallButton } from "./PwaTools.jsx";
 import ThemeToggle from "./ThemeSwitcher.jsx";
 import Avatar from "./Avatar.jsx";
 import LangSwitch from "./LangSwitch.jsx";
+import NotifBell from "./NotifBell.jsx";
 import { t } from "../i18n.js";
 
 const MENU = {
@@ -58,7 +59,7 @@ export default function Navbar() {
           )}
           {role && (
             <>
-              <Link to="/notifications" className="bell" title={t("menu_notifications")}>🔔{unread > 0 && <b>{unread}</b>}</Link>
+              <NotifBell />
               <div className="usermenu">
                 {me && <span className="nav-name">{me.full_name}</span>}
                 <button className="avatar-btn" onClick={() => setMenu(!menu)} aria-label={t("menu_account")} title={me?.full_name || t("menu_account")}>

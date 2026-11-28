@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import api, { errorMessage } from "../api";
+import { t } from "../i18n.js";
 
-const CHANNEL_LABEL = { app: "application", email: "e-mail", sms: "SMS", whatsapp: "WhatsApp", telegram: "Telegram" };
-const STATE_LABEL = { sent: "envoyé", console: "mode démo", failed: "échec" };
+const CHANNEL_LABEL = { app: "application", email: "e-mail", sms: "SMS", whatsapp: t("se_whatsapp"), telegram: t("se_telegram") };
+const STATE_LABEL = { sent: "envoyé", console: t("se_demo_badge"), failed: "échec" };
 
 function Channels({ csv }) {
   return (
@@ -30,37 +31,37 @@ export default function Security() {
   const set = (k) => (e) => setPrefs({ ...prefs, [k]: e.target.type === "checkbox" ? e.target.checked : e.target.value });
   const save = async (e) => {
     e.preventDefault(); setError(""); setMessage("");
-    try { setPrefs((await api.put("/security/preferences", prefs)).data); setMessage("Préférences enregistrées ✓"); }
+    try { setPrefs((await api.put("/security/preferences", prefs)).data); setMessage(t("se_prefs_saved")); }
     catch (err) { setError(errorMessage(err)); }
   };
   const test = async () => {
     setError(""); setMessage("");
-    try { await api.post("/security/test-alert"); setMessage("Alerte de test envoyée ✓"); await load(); setTab("alerts"); }
+    try { await api.post("/security/test-alert"); setMessage(t("se_test_sent")); await load(); setTab("alerts"); }
     catch (err) { setError(errorMessage(err)); }
   };
 
-  if (!prefs) return error ? <p className="error">{error}</p> : <p className="muted">Chargement…</p>;
-  const demo = (k) => prefs.providers[k] === "demo" && <span className="tag stage" style={{ marginLeft: 8 }}>mode démo</span>;
+  if (!prefs) return error ? <p className="error">{error}</p> : <p className="muted">{t("ac_loading")}</p>;
+  const demo = (k) => prefs.providers[k] === "demo" && <span className="tag stage" style={{ marginLeft: 8 }}>{t("se_demo_badge")}</span>;
 
   return (
     <>
       <h2>🔐 Sécurité du compte</h2>
       <div className="tabs">
         <button className={tab === "alerts" ? "on" : ""} onClick={() => setTab("alerts")}>Alertes récentes ({alerts.length})</button>
-        <button className={tab === "prefs" ? "on" : ""} onClick={() => setTab("prefs")}>Où recevoir mes alertes</button>
+        <button className={tab === "prefs" ? "on" : ""} onClick={() => setTab("prefs")}>{t("se_where")}</button>
       </div>
       {message && <p className="info">{message}</p>}
       {error && <p className="error">{error}</p>}
 
       {tab === "alerts" && (
         <>
-          <p className="muted">Vous êtes prévenu lors d'une connexion depuis un nouvel appareil, de tentatives de connexion échouées, d'une activité suspecte ou de la fermeture de votre session sur un autre appareil.</p>
-          {alerts.length === 0 && <div className="card empty"><h3>Aucune alerte</h3><p className="muted">Tout est calme sur votre compte.</p></div>}
+          <p className="muted">{t("se_intro")}</p>
+          {alerts.length === 0 && <div className="card empty"><h3>{t("se_no_alert")}</h3><p className="muted">{t("se_calm")}</p></div>}
           {alerts.map((a) => (
             <div className="card" key={a.id}>
               <div className="row"><h3>{a.icon} {a.title}</h3><span className="muted small">{new Date(a.created_at + "Z").toLocaleString("fr-FR")}</span></div>
               <p>{a.message}</p>
-              <p className="muted small">Envoyée sur : <Channels csv={a.channels} /></p>
+              <p className="muted small">{t("se_sent_to")}<Channels csv={a.channels} /></p>
             </div>
           ))}
         </>
@@ -68,7 +69,7 @@ export default function Security() {
 
       {tab === "prefs" && (
         <form className="card" onSubmit={save}>
-          <p className="muted">Choisissez les canaux. Tant qu'un service n'est pas configuré sur le serveur (<b>mode démo</b>), l'alerte apparaît dans l'application et dans les journaux du serveur.</p>
+          <p className="muted">Choisissez les canaux. Tant qu'un service n'est pas configuré sur le serveur (<b>{t("se_demo_badge")}</b>), l'alerte apparaît dans l'application et dans les journaux du serveur.</p>
           <label className="check"><input type="checkbox" checked={prefs.notify_email} onChange={set("notify_email")} /> ✉️ E-mail {demo("email")}</label>
           <label className="check"><input type="checkbox" checked={prefs.notify_sms} onChange={set("notify_sms")} /> 💬 SMS {demo("sms")}</label>
           <label className="check"><input type="checkbox" checked={prefs.notify_whatsapp} onChange={set("notify_whatsapp")} /> 🟢 WhatsApp {demo("whatsapp")}</label>
@@ -79,10 +80,10 @@ export default function Security() {
           <label>Identifiant Telegram (chat id)
             <input value={prefs.telegram_chat_id} onChange={set("telegram_chat_id")} placeholder="123456789" />
           </label>
-          <p className="muted small">Pour connaître votre identifiant Telegram, écrivez au robot @userinfobot ; puis démarrez une conversation avec le robot de TalentConnect.</p>
+          <p className="muted small">{t("se_telegram_help")}</p>
           <div className="row gap">
-            <button className="btn" type="submit">Enregistrer</button>
-            <button className="btn-outline" type="button" onClick={test}>Envoyer une alerte de test</button>
+            <button className="btn" type="submit">{t("se_save")}</button>
+            <button className="btn-outline" type="button" onClick={test}>{t("se_send_test")}</button>
           </div>
         </form>
       )}

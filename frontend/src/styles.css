@@ -214,10 +214,7 @@ a { color:var(--blue2); }
 
 /* ===================== Thèmes de couleurs (v0.8) ===================== */
 :root { --soft:#e8f0f9; --hero1:#17406f; --hero2:#2f6fbf; --footer:#14304f; }
-:root[data-theme="ocean"]    { --blue:#1d4f91; --blue2:#2f6fbf; --orange:#F28C28; --bg:#f3f6fa; --soft:#e8f0f9; --hero1:#17406f; --hero2:#2f6fbf; --footer:#14304f; }
 :root[data-theme="emeraude"] { --blue:#0f766e; --blue2:#0d9488; --orange:#b45309; --bg:#f1f8f6; --soft:#e2f4f0; --hero1:#0a4f4a; --hero2:#14a394; --footer:#0b3b37; }
-:root[data-theme="violet"]   { --blue:#5b21b6; --blue2:#7c3aed; --orange:#b45309; --bg:#f6f3fb; --soft:#efe8fc; --hero1:#3b0f8c; --hero2:#7c3aed; --footer:#2e1065; }
-:root[data-theme="rose"]     { --blue:#be123c; --blue2:#e11d48; --orange:#0ea5e9; --bg:#fbf4f6; --soft:#fde6ec; --hero1:#8f1034; --hero2:#e11d48; --footer:#4c0519; }
 .theme-btn { background:var(--card); border:1.5px solid var(--soft); border-radius:10px; padding:6px 10px; cursor:pointer; font-size:1.05rem; }
 .theme-btn:hover { background:var(--soft); }
 .dropdown.themes { min-width:170px; } .dropdown.themes button { color:var(--text); border-top:0; border-radius:8px; margin:0; display:flex; align-items:center; gap:10px; }
@@ -487,8 +484,8 @@ a { color:#0b6b62; }
 .btn { background:#b45309; color:#ffffff; }
 .btn:hover { background:#9a4a07; }
 .btn-outline, .link { color:#0b6b62; }
-.skip-link { position:absolute; left:-999px; top:8px; background:#0b6b62; color:#fff; padding:8px 12px; border-radius:8px; z-index:99; }
-.skip-link:focus { left:8px; }
+.skip-link { position:absolute; top:8px; inset-inline-start:8px; background:#0b6b62; color:#fff; padding:8px 12px; border-radius:8px; z-index:99; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; }
+.skip-link:focus { clip:auto; clip-path:none; }
 :focus-visible { outline:3px solid #0b6b62; outline-offset:2px; }
 /* Pages légales, 404, bandeau cookies (v0.24) */
 .legal { max-width:820px; margin:16px auto; line-height:1.65; }
@@ -498,7 +495,7 @@ a { color:#0b6b62; }
 .cookie-banner { position:fixed; left:12px; right:12px; bottom:12px; background:var(--card); color:var(--text); border-radius:14px; padding:14px 16px; box-shadow:0 6px 24px rgba(0,0,0,.2); z-index:80; display:flex; gap:14px; align-items:center; flex-wrap:wrap; max-width:900px; margin:0 auto; }
 .cookie-banner p { margin:0; flex:1; min-width:220px; font-size:.92rem; }
 .cookie-actions { display:flex; gap:8px; }
-.hp-field { position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden; }
+.hp-field { position:absolute; top:0; inset-inline-start:0; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; }
 .field-error { color:#a8321f; font-size:.85rem; margin-top:-8px; margin-bottom:8px; }
 
 /* ===================== Corrections mobile (v0.24.1) ===================== */
@@ -536,3 +533,30 @@ a { color:#0b6b62; }
 .conv-form { display:flex; gap:8px; margin-top:8px; align-items:flex-end; }
 .conv-form textarea { flex:1; resize:vertical; }
 @media (max-width:600px) { .conv-form { flex-direction:column; align-items:stretch; } .bubble { max-width:92%; } }
+
+
+/* Cloche et liste déroulante des notifications (v0.25.5) */
+.notif-wrap { position:relative; display:inline-block; }
+.bell { position:relative; background:none; border:0; font-size:1.2rem; cursor:pointer; padding:4px 6px; }
+.bell b { position:absolute; top:-4px; right:-4px; background:#b45309; color:#fff; border-radius:999px; font-size:.65rem; padding:1px 5px; }
+.notif-panel { position:absolute; right:0; top:calc(100% + 8px); width:min(340px, 92vw); background:var(--card); color:var(--text); border-radius:14px; box-shadow:0 10px 30px rgba(0,0,0,.18); padding:12px; z-index:90; }
+.notif-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.notif-item { display:flex; gap:10px; padding:8px; border-radius:10px; }
+.notif-item.unread { background:var(--soft, #eef4f2); }
+.notif-item p { margin:0 0 2px; font-size:.9rem; line-height:1.35; }
+.notif-ico { font-size:1.1rem; }
+.notif-all { display:block; text-align:center; margin-top:8px; font-weight:600; color:#0b6b62; }
+@media (max-width:600px) { .notif-panel { right:-60px; } }
+
+
+/* Garde-fou mobile (v1.0) : aucun élément ne dépasse la largeur de l'écran */
+img, video, iframe, canvas, svg { max-width:100%; }
+input, select, textarea, button { max-width:100%; }
+.card, .modal, .conversation, .notif-panel { max-width:100%; box-sizing:border-box; }
+table { max-width:100%; }
+
+/* Zones tactiles (v1.0.2) : hauteur minimale de 44 px sur mobile, recommandée pour le doigt */
+@media (max-width:600px) {
+  .btn, .btn-outline, .btn-light, .theme-btn, .lang-switch, .bell, button.link { min-height:44px; }
+  input, select, textarea { min-height:44px; font-size:16px; }
+}

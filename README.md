@@ -106,3 +106,7 @@ pytest
 | POST | /applications | candidat |
 | GET | /applications/received | entreprise |
 | PATCH | /applications/{id}/status | entreprise |
+
+
+---
+Pour la reprise du projet et la configuration de production, voir **GUIDE_REPRISE_PROPRIETAIRE.md**.
