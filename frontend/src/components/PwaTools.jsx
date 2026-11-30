@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { t } from "../i18n.js";
 
 const isStandalone = () =>
   window.matchMedia?.("(display-mode: standalone)").matches || window.navigator.standalone === true;
@@ -30,8 +31,8 @@ export function InstallButton() {
         {help && (
           <div className="modal-back" onClick={() => setHelp(false)}>
             <div className="modal" style={{ maxWidth: 380 }} onClick={(e) => e.stopPropagation()}>
-              <h3>Installer sur iPhone</h3>
-              <p>1. Touchez le bouton <b>Partager</b> (carré avec une flèche) dans Safari.<br />2. Choisissez <b>« Sur l'écran d'accueil »</b>.</p>
+              <h3>{t("pwa_ios_title")}</h3>
+              <p>{t("pwa_ios_text")}</p>
               <button className="btn full" onClick={() => setHelp(false)}>Compris</button>
             </div>
           </div>

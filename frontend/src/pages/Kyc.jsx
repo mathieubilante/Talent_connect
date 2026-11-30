@@ -48,7 +48,7 @@ export default function Kyc() {
 
   return (
     <>
-      <h2>📁 Mes documents d'identité</h2>
+      <h2>📁 {t("kc_docs_title")}</h2>
       <div className="card">
         <div className="row"><span><b>{done}/{data.required.length}</b> document(s) fourni(s)</span>
           <span className="muted small">🔒 Vos documents sont chiffrés et visibles uniquement par vous et l'administration.</span></div>
@@ -77,7 +77,7 @@ export default function Kyc() {
             {!locked && (
               <div className="row gap">
                 {req.needs_issue_date && (
-                  <label style={{ margin: 0 }}>Date d'émission de l'extrait
+                  <label style={{ margin: 0 }}>{t("kc_issue_date")}
                     <input type="date" max={new Date().toISOString().slice(0, 10)} value={dates[req.doc_type] || ""}
                            onChange={(e) => setDates({ ...dates, [req.doc_type]: e.target.value })} />
                   </label>

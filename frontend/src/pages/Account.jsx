@@ -60,7 +60,7 @@ export default function Account() {
             </li>))}
         </ol>
         {info.status === "rejected" && <p className="error">{info.message}</p>}
-        {info.status === "validated" && <p className="info">Votre compte est validé. Il reste à souscrire un abonnement pour l'activer complètement. <Link to="/billing" className="link">{t("ac_choose_plan")}</Link></p>}
+        {info.status === "validated" && <p className="info">{t("ac_validated_note")} <Link to="/billing" className="link">{t("ac_choose_plan")}</Link></p>}
       </div>
 
       <div className="card">

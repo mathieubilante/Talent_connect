@@ -24,7 +24,7 @@ export default function ApplyModal({ offer, onClose, onDone }) {
     setSending(true); setError("");
     try {
       await api.post("/applications", { offer_id: offer.id, cover_letter: note });
-      onDone(`Candidature envoyée pour « ${offer.title} ».`);
+      onDone(`${t("ap_sent")} « ${offer.title} ».`);
     } catch (e) { setError(errorMessage(e)); setSending(false); }
   };
 

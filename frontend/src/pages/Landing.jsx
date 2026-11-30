@@ -6,7 +6,7 @@ import Seo from "../components/Seo.jsx";
 export default function Landing() {
   return (
     <section className="landing">
-      <Seo title="Emplois et stages" description="Trouvez votre emploi ou votre stage : score de compatibilité, CV analysé, suivi de vos candidatures." />
+      <Seo title={t("seo_home_t")} description={t("seo_home_d")} />
       <div className="landing-card">
         <img src="/favicon.svg" alt="" className="landing-logo" />
         <h1>{t("landing_title")}</h1>

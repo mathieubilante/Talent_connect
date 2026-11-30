@@ -16,7 +16,7 @@ export default function Companies() {
 
   return (
     <>
-      <Seo title="Entreprises qui recrutent" description="Découvrez les entreprises qui recrutent et leurs offres actives." />
+      <Seo title={t("seo_companies_t")} description={t("seo_companies_d")} />
       <h2>{t("companies_title")}</h2>
       <div className="card"><input placeholder={t("search_company")} value={q}
                                    onChange={(e) => setQ(e.target.value)} style={{ margin: 0 }} /></div>

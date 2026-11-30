@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import api, { getRole } from "../api";
+import { t } from "../i18n.js";
 
 export default function Chatbot() {
   const role = getRole();
@@ -23,7 +24,7 @@ export default function Chatbot() {
       setMessages((m) => [...m, { from: "bot", text: data.reply }]);
       setQuick(data.quick_replies || []);
     } catch {
-      setMessages((m) => [...m, { from: "bot", text: "Je ne parviens pas à joindre le serveur pour le moment. Réessayez dans un instant." }]);
+      setMessages((m) => [...m, { from: "bot", text: t("ch_offline_full") }]);
     }
     setBusy(false);
   };

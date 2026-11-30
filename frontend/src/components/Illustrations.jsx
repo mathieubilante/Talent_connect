@@ -1,3 +1,4 @@
+import { t } from "../i18n.js";
 /* Illustrations animées (SVG + CSS) : aucune image externe n'est nécessaire. */
 
 export function MatchArt() {
@@ -38,9 +39,9 @@ export function ChatArt() {
   return (
     <svg viewBox="0 0 320 220" className="art" role="img" aria-label="TConnect IA">
       <rect x="8" y="8" width="304" height="204" rx="20" className="art-card" />
-      <g className="pop p1"><rect x="110" y="26" width="190" height="40" rx="14" className="bubble-me" /><text x="205" y="51" textAnchor="middle" className="chip-t">Une lettre pour cette offre ?</text></g>
+      <g className="pop p1"><rect x="110" y="26" width="190" height="40" rx="14" className="bubble-me" /><text x="205" y="51" textAnchor="middle" className="chip-t">{t("il_letter_q")}</text></g>
       <g className="pop p2"><rect x="24" y="80" width="214" height="56" rx="14" className="bubble-bot" />
-        <text x="36" y="102" className="art-text">Voici votre lettre de motivation,</text>
+        <text x="36" y="102" className="art-text">{t("il_letter_a")}</text>
         <text x="36" y="122" className="art-text">adaptée à l'offre. Modifiez-la !</text></g>
       <g className="pop p3"><rect x="24" y="150" width="86" height="40" rx="14" className="bubble-bot" />
         <circle cx="48" cy="170" r="5" className="typing d1" /><circle cx="67" cy="170" r="5" className="typing d2" /><circle cx="86" cy="170" r="5" className="typing d3" /></g>

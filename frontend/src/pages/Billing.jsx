@@ -58,7 +58,7 @@ export default function Billing() {
       {ws && (
         <div className="card">
           <h3>🏠 {ws.name}</h3>
-          <p className="muted">Votre espace dédié est prêt : stockage de {ws.storage_mb} Mo{ws.max_active_offers ? `, jusqu'à ${ws.max_active_offers} offres actives` : ""}.</p>
+          <p className="muted">{t("bi_space_ready")} : {t("bi_storage")} {ws.storage_mb} Mo{ws.max_active_offers ? `, ${t("bi_up_to")} ${ws.max_active_offers} ${t("co_kpi_active")}` : ""}.</p>
         </div>
       )}
 

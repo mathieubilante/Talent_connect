@@ -54,7 +54,7 @@ export default function ImportOffers() {
           {report.duplicates.length > 0 && <p className="muted small">Doublons ignorés (même titre et même lieu que une offre existante) : lignes {report.duplicates.map((d) => d.row).join(", ")}.</p>}
           {!report.committed && report.preview.length > 0 && (
             <>
-              <h3 style={{ marginTop: 12 }}>Aperçu des offres valides</h3>
+              <h3 style={{ marginTop: 12 }}>{t("io_preview")}</h3>
               {report.preview.map((o, i) => <p key={i} className="small">• {o.title} ({o.offer_type}{o.location ? `, ${o.location}` : ""})</p>)}
             </>
           )}

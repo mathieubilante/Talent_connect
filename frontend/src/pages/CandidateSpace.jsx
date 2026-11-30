@@ -71,8 +71,8 @@ export default function CandidateSpace() {
         <form className="card" onSubmit={save}>
           <div className="row">
             <h3>{t("my_profile")}</h3>
-            <p className="muted small">Vos informations personnelles (nom, date de naissance, établissement, activité, photo) se modifient dans <Link to="/account">Mon compte</Link>.</p>
-            <div className="complete"><span>Profil complété à {completeness}%</span>
+            <p className="muted small">{t("cs_personal_a")} <Link to="/account">{t("menu_account")}</Link>.</p>
+            <div className="complete"><span>{t("cs_complete")} {completeness}%</span>
               <div className="bar"><div className="fill bon" style={{ width: `${completeness}%` }} /></div></div>
           </div>
           <div className="grid">

@@ -6,24 +6,25 @@ import CompanyLogo from "../components/CompanyLogo.jsx";
 import { BellArt, ChatArt, CvArt, HeroArt, LockArt, MatchArt } from "../components/Illustrations.jsx";
 import SearchBar from "../components/SearchBar.jsx";
 import { timeAgo } from "../utils";
+import { sectorLabel } from "../sectors.js";
 
 const FALLBACK_SECTORS = ["Technologie", "Finance", "Agriculture", "Marketing", "Santé", "Éducation"];
-const SHOWCASE = [
-  { Art: MatchArt, title: "Voyez tout de suite si une offre vous correspond",
-    points: ["Un score de 0 à 100 % calculé pour chaque offre", "60 % des points : vos compétences comparées à celles demandées",
-             "Les compétences à renforcer sont indiquées en rouge", "Les offres sont triées de la plus à la moins compatible"] },
-  { Art: CvArt, title: "Déposez votre CV, la plateforme lit vos compétences",
-    points: ["CV au format PDF, 5 Mo maximum", "Python, SQL, React, Excel, comptabilité… détectés automatiquement",
-             "Votre profil est complété en moins d'une minute"] },
-  { Art: ChatArt, title: "TConnect IA répond à vos questions",
-    points: ["Une lettre de motivation générée pour chaque offre, que vous modifiez avant l'envoi", "Conseils pour votre CV et vos entretiens",
-             "Recommandation des offres les plus adaptées à votre profil", "Disponible pour les visiteurs comme pour les membres (version bêta)"] },
-  { Art: BellArt, title: "Suivez chaque étape de votre candidature",
-    points: ["Une notification à chaque changement : reçue, présélectionnée, entretien, décision", "Le motif vous est communiqué en cas de refus",
-             "L'historique de vos connexions est consultable"] },
-  { Art: LockArt, title: "Vos documents d'identité sont protégés",
-    points: ["Fichiers chiffrés sur le serveur", "Visibles uniquement par vous et par l'administration",
-             "Validation document par document, avec motif en cas de refus"] },
+const showcase = () => [
+  { Art: MatchArt, title: t("sc1_t"),
+    points: [t("sc1_1"), t("sc1_2"),
+             t("sc1_3"), t("sc1_4")] },
+  { Art: CvArt, title: t("sc2_t"),
+    points: [t("sc2_1"), t("sc2_2"),
+             t("sc2_3")] },
+  { Art: ChatArt, title: t("sc3_t"),
+    points: [t("sc3_1"), t("sc3_2"),
+             t("sc3_3"), t("sc3_4")] },
+  { Art: BellArt, title: t("sc4_t"),
+    points: [t("sc4_1"), t("sc4_2"),
+             t("sc4_3")] },
+  { Art: LockArt, title: t("sc5_t"),
+    points: [t("sc5_1"), t("sc5_2"),
+             t("sc5_3")] },
 ];
 
 
@@ -75,7 +76,7 @@ export default function Home() {
       <div className="categories">
         {sectors.map((s) => (
           <Link key={s.name} to={`/offers?sector=${encodeURIComponent(s.name)}`} className="category">
-            <b>{s.name}</b>{s.count !== null && <span>{s.count} offre{s.count > 1 ? "s" : ""}</span>}
+            <b>{sectorLabel(s.name)}</b>{s.count !== null && <span>{s.count} {s.count > 1 ? t("sec_offers") : t("sec_offer")}</span>}
           </Link>
         ))}
       </div>
@@ -120,7 +121,7 @@ export default function Home() {
       )}
 
       <h2 className="section-title">{t("features_title")}</h2>
-      {SHOWCASE.slice(0, 3).map(({ Art, title, points }, i) => (
+      {showcase().slice(0, 3).map(({ Art, title, points }, i) => (
         <section key={title} className={`showcase ${i % 2 ? "reverse" : ""}`}>
           <div className="showcase-text">
             <h3>{title}</h3>

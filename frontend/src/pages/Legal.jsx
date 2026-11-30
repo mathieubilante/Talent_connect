@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Seo from "../components/Seo.jsx";
+import { t } from "../i18n.js";
 
 /* Textes juridiques. Les crochets [ ] doivent être remplacés par les informations réelles de l'entreprise,
    et les textes doivent être relus par un juriste avant publication. */
@@ -7,7 +8,7 @@ import Seo from "../components/Seo.jsx";
 export function PrivacyPage() {
   return (
     <article className="legal">
-      <Seo title="Politique de confidentialité" description="Comment TalentConnect collecte, utilise et protège vos données personnelles." />
+      <Seo title={t("seo_privacy_t")} description={t("seo_privacy_d")} />
       <h1>Politique de confidentialité</h1>
       <p className="muted">Dernière mise à jour : novembre 2026</p>
       <h2>1. Qui est responsable de vos données ?</h2>
@@ -46,7 +47,7 @@ export function PrivacyPage() {
 export function TermsPage() {
   return (
     <article className="legal">
-      <Seo title="Conditions générales d'utilisation" description="Conditions d'utilisation de la plateforme TalentConnect." />
+      <Seo title={t("seo_terms_t")} description={t("seo_terms_d")} />
       <h1>Conditions générales d'utilisation</h1>
       <p className="muted">Dernière mise à jour : novembre 2026</p>
       <h2>1. Objet</h2>

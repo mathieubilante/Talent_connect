@@ -56,7 +56,7 @@ export default function IdleGuard() {
     <div className="modal-back">
       <div className="modal" style={{ maxWidth: 420, textAlign: "center" }}>
         <h3>⏱ Toujours là ?</h3>
-        <p>Pour votre sécurité, vous serez déconnecté dans <b>{left} s</b> en raison de votre inactivité.</p>
+        <p>{t("ig_warn_full")}, vous serez déconnecté dans <b>{left} s</b> en raison de votre inactivité.</p>
         <button className="btn full" onClick={stay}>{t("ig_stay")}</button>
       </div>
     </div>

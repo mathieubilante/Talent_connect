@@ -147,7 +147,7 @@ export default function Login() {
   if (step === "otp") {
     return (
       <div className="auth">
-        <Seo title={t("enter_code")} description="Saisissez le code de vérification reçu." />
+        <Seo title={t("enter_code")} description={t("seo_code_d")} />
         <div className="auth-side"><h2>{t("welcome")}</h2></div>
         <form className="card auth-form" onSubmit={verify}>
           <h2>{t("enter_code")}</h2>
@@ -168,7 +168,7 @@ export default function Login() {
 
   return (
     <div className="auth">
-      <Seo title={isLogin ? t("login_title") : t("register_title")} description="Connectez-vous ou créez votre compte TalentConnect." />
+      <Seo title={isLogin ? t("login_title") : t("register_title")} description={t("seo_auth_d")} />
       <div className="auth-side">
         <h2>{t("welcome")}</h2>
         <ul>

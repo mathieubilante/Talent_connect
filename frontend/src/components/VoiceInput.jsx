@@ -22,7 +22,7 @@ export default function VoiceInput({ value, onChange }) {
       const text = e.results[0][0].transcript.trim();
       onChange(value ? `${value} ${text}` : text);
     };
-    r.onerror = (e) => { setError(e.error === "not-allowed" ? "Autorisez le microphone dans le navigateur." : "Dictée impossible."); setListening(false); };
+    r.onerror = (e) => { setError(e.error === "not-allowed" ? t("vi_mic") : t("vi_fail")); setListening(false); };
     r.onend = () => setListening(false);
     setListening(true);
     r.start();
@@ -31,7 +31,7 @@ export default function VoiceInput({ value, onChange }) {
   return (
     <span className="voice">
       <button type="button" className={`mic ${listening ? "on" : ""}`} onClick={start} disabled={listening}
-              aria-label="Dictée vocale" title="Dicter le texte">{listening ? "● Écoute…" : "🎤 Dicter"}</button>
+              aria-label="Dictée vocale" title={t("vi_title")}>{listening ? "● Écoute…" : "🎤 Dicter"}</button>
       {error && <span className="error small"> {error}</span>}
     </span>
   );

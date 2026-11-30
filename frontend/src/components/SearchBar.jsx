@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { t } from "../i18n.js";
 
 export default function SearchBar({ initial = {}, onSearch, big = false }) {
   const [q, setQ] = useState(initial.q || "");
@@ -16,11 +17,11 @@ export default function SearchBar({ initial = {}, onSearch, big = false }) {
         <input placeholder="Métier, compétence ou entreprise" value={q} onChange={(e) => setQ(e.target.value)} />
       </div>
       <div className="sfield"><span>📍</span>
-        <input placeholder="Ville ou région" value={location} onChange={(e) => setLocation(e.target.value)} />
+        <input placeholder={t("sb_city")} value={location} onChange={(e) => setLocation(e.target.value)} />
       </div>
       <div className="sfield narrow">
         <select value={offerType} onChange={(e) => setOfferType(e.target.value)}>
-          <option value="">Emploi et stage</option>
+          <option value="">{t("sb_type")}</option>
           <option value="emploi">Emploi</option>
           <option value="stage">Stage</option>
         </select>

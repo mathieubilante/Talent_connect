@@ -1,4 +1,4 @@
-import { SKILLS } from "./suggestions.js";
+import { skillsList } from "./suggestions.js";
 
 /* Compétences : propositions cliquables. Un clic ajoute la compétence à la liste (sans doublon). */
 export default function SkillPicker({ value, onChange }) {
@@ -9,7 +9,7 @@ export default function SkillPicker({ value, onChange }) {
   };
   return (
     <div className="skill-picker">
-      {SKILLS.map((s) => (
+      {skillsList().map((s) => (
         <button key={s} type="button" className={`skill-chip ${current.includes(s) ? "on" : ""}`} onClick={() => add(s)}>
           {current.includes(s) ? "✓ " : "+ "}{s}
         </button>

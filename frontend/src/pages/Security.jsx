@@ -45,7 +45,7 @@ export default function Security() {
 
   return (
     <>
-      <h2>🔐 Sécurité du compte</h2>
+      <h2>🔐 {t("se_account_title")}</h2>
       <div className="tabs">
         <button className={tab === "alerts" ? "on" : ""} onClick={() => setTab("alerts")}>Alertes récentes ({alerts.length})</button>
         <button className={tab === "prefs" ? "on" : ""} onClick={() => setTab("prefs")}>{t("se_where")}</button>
@@ -69,11 +69,11 @@ export default function Security() {
 
       {tab === "prefs" && (
         <form className="card" onSubmit={save}>
-          <p className="muted">Choisissez les canaux. Tant qu'un service n'est pas configuré sur le serveur (<b>{t("se_demo_badge")}</b>), l'alerte apparaît dans l'application et dans les journaux du serveur.</p>
+          <p className="muted">{t("se_channels_a")} (<b>{t("se_demo_badge")}</b>), {t("se_channels_b")}</p>
           <label className="check"><input type="checkbox" checked={prefs.notify_email} onChange={set("notify_email")} /> ✉️ E-mail {demo("email")}</label>
           <label className="check"><input type="checkbox" checked={prefs.notify_sms} onChange={set("notify_sms")} /> 💬 SMS {demo("sms")}</label>
           <label className="check"><input type="checkbox" checked={prefs.notify_whatsapp} onChange={set("notify_whatsapp")} /> 🟢 WhatsApp {demo("whatsapp")}</label>
-          <label>Numéro de téléphone (SMS et WhatsApp)
+          <label>{t("se_phone")}
             <input value={prefs.phone} onChange={set("phone")} placeholder="+228 90 12 34 56" />
           </label>
           <label className="check"><input type="checkbox" checked={prefs.notify_telegram} onChange={set("notify_telegram")} /> ✈️ Telegram {demo("telegram")}</label>

@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import api, { errorMessage } from "../api";
 import Avatar from "./Avatar.jsx";
-import { SCHOOLS, ACTIVITIES } from "./suggestions.js";
+import { schoolsList, activitiesList } from "./suggestions.js";
+import { t } from "../i18n.js";
 
 /* Informations personnelles du candidat : UN seul formulaire, utilisé à l'inscription (complétion)
    et dans Mon compte (modification). Téléphone retiré de la plateforme. */
@@ -38,7 +39,7 @@ export default function PersonalInfoForm({ onSaved }) {
     setError(""); setInfo(""); setBusy(true);
     try {
       await api.put("/profile/candidate", { ...form, birth_date: form.birth_date || null });
-      setInfo("Informations enregistrées ✓");
+      setInfo(t("pi_saved") + " ✓");
       if (onSaved) onSaved();
     } catch (err) { setError(errorMessage(err)); }
     setBusy(false);
@@ -62,7 +63,7 @@ export default function PersonalInfoForm({ onSaved }) {
     <div>
       <div className="row gap" style={{ justifyContent: "flex-start", marginBottom: 14 }}>
         <Avatar hasPhoto={hasPhoto} initials={(form.first_name[0] || "?").toUpperCase()} size={84} refreshKey={photoVersion} />
-        <label style={{ margin: 0 }}>Photo de profil (JPG, PNG ou WebP, 2 Mo max)
+        <label style={{ margin: 0 }}>{t("pi_photo")} (JPG, PNG ou WebP, 2 Mo max)
           <input type="file" accept="image/jpeg,image/png,image/webp" onChange={uploadPhoto} />
         </label>
       </div>
@@ -70,20 +71,20 @@ export default function PersonalInfoForm({ onSaved }) {
         <div className="grid">
           <label>Prénom *<input value={form.first_name} onChange={set("first_name")} required /></label>
           <label>Nom *<input value={form.last_name} onChange={set("last_name")} required /></label>
-          <label>Date de naissance *
+          <label>{t("pi_birth")} *
             <input type="date" max={today} value={form.birth_date} onChange={set("birth_date")} required />
           </label>
           <label>Âge
             <input value={age === null ? "" : `${age} ans`} readOnly style={{ background: "#f4f6f8" }} />
           </label>
         </div>
-        <label>Établissement où vous étudiez *
+        <label>{t("pi_school")} *
           <input list="liste-etablissements" value={form.school} onChange={set("school")} placeholder="ex. École Nationale Polytechnique" required />
-          <datalist id="liste-etablissements">{SCHOOLS.map((x) => <option key={x} value={x} />)}</datalist>
+          <datalist id="liste-etablissements">{schoolsList().map((x) => <option key={x} value={x} />)}</datalist>
         </label>
-        <label>Ce que vous faites *
+        <label>{t("pi_occupation")} *
           <input list="liste-activites" value={form.occupation} onChange={set("occupation")} placeholder="ex. Étudiant(e), comptable, développeur…" required />
-          <datalist id="liste-activites">{ACTIVITIES.map((x) => <option key={x} value={x} />)}</datalist>
+          <datalist id="liste-activites">{activitiesList().map((x) => <option key={x} value={x} />)}</datalist>
         </label>
         {error && <p className="error">{error}</p>}
         {info && <p className="info">{info}</p>}

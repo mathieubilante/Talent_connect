@@ -7,6 +7,7 @@ import ApplyModal from "../components/ApplyModal.jsx";
 import OfferCard from "../components/OfferCard.jsx";
 import Pagination from "../components/Pagination.jsx";
 import SearchBar from "../components/SearchBar.jsx";
+import { sectorLabel } from "../sectors.js";
 
 const PAGE_SIZE = 8;
 
@@ -60,11 +61,11 @@ export default function Offers() {
 
   const pages = Math.max(1, Math.ceil(data.total / PAGE_SIZE));
   const hasFilters = q || location || offerType || sector;
-  const title = offerType === "stage" ? "Offres de stage" : offerType === "emploi" ? "Offres d'emploi" : "Toutes les offres";
+  const title = offerType === "stage" ? t("of_internships") : offerType === "emploi" ? t("of_jobs") : t("of_all");
 
   return (
     <>
-      <Seo title="Offres d'emploi et de stage" description="Parcourez les offres d'emploi et de stage, avec filtres par lieu, secteur et type de contrat." />
+      <Seo title={t("seo_offers_t")} description={t("seo_offers_d")} />
       <SearchBar key={`${q}|${location}|${offerType}`} initial={{ q, location, offer_type: offerType }}
                  onSearch={(f) => update({ q: f.q, location: f.location, offer_type: f.offer_type })} />
       <div className="board">
@@ -79,7 +80,7 @@ export default function Offers() {
           <label>Secteur
             <select value={sector} onChange={(e) => update({ sector: e.target.value })}>
               <option value="">{t("all_sectors")}</option>
-              {meta && meta.sectors.map((s) => <option key={s.name} value={s.name}>{s.name} ({s.count})</option>)}
+              {meta && meta.sectors.map((s) => <option key={s.name} value={s.name}>{sectorLabel(s.name)} ({s.count})</option>)}
             </select>
           </label>
           {meta && meta.locations.length > 0 && (
@@ -94,7 +95,7 @@ export default function Offers() {
             </>
           )}
           {role === "candidate" && (
-            <label>Trier par
+            <label>{t("of_sort")}
               <select value={sort} onChange={(e) => update({ sort: e.target.value })}>
                 <option value="match">{t("best_match")}</option>
                 <option value="recent">{t("most_recent")}</option>

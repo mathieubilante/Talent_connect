@@ -33,6 +33,27 @@ OVERFLOW_JS = """() => {
   return { page: document.documentElement.scrollWidth > w + 2, elements: bad.slice(0, 8) };
 }"""
 
+
+# Menu ouvert sur téléphone : vérification de la page complète (une fois par langue)
+def check_menu(page, lang):
+    try:
+        page.goto(BASE + "/", wait_until="networkidle", timeout=90000)
+        page.wait_for_timeout(800)
+        page.click("button.burger", timeout=5000)
+        page.wait_for_timeout(500)
+        result = page.evaluate(OVERFLOW_JS)
+        page.screenshot(path=str(OUT / f"{lang}_telephone_menu.png"), full_page=True)
+        if result["page"] or result["elements"]:
+            print(f"[DÉBORDEMENT] {lang} telephone menu ouvert :")
+            for e in result["elements"]:
+                print("    -", e)
+            return 1
+        print(f"[OK] {lang} telephone menu ouvert")
+        return 0
+    except Exception as exc:
+        print(f"[MENU] {lang} : impossible d'ouvrir le menu ({exc})")
+        return 1
+
 problems = 0
 with sync_playwright() as p:
     browser = p.chromium.launch()
@@ -55,6 +76,11 @@ with sync_playwright() as p:
                 else:
                     print(f"[OK] {lang} {size_name} {path}")
             ctx.close()
+    for lang in LANGS:
+        ctx = browser.new_context(viewport={"width": 375, "height": 812})
+        ctx.add_init_script(f"localStorage.setItem('lang', '{lang}');")
+        problems += check_menu(ctx.new_page(), lang)
+        ctx.close()
     browser.close()
 
 print(f"\nTerminé : {problems} page(s) avec débordement. Captures dans le dossier 'captures'.")

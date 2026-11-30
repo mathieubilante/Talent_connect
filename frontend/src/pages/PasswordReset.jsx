@@ -38,7 +38,7 @@ export default function PasswordReset() {
         <h2>{t("pr_title")}</h2>
         {step === "ask" && (
           <form onSubmit={ask}>
-            <p className="muted">Indiquez votre e-mail ou votre téléphone. Nous vous enverrons un code à 6 chiffres.</p>
+            <p className="muted">{t("pr_ask")}. Nous vous enverrons un code à 6 chiffres.</p>
             <label>{t("pr_identifier")}<input value={identifier} onChange={(e) => setIdentifier(e.target.value)} required /></label>
             {error && <p className="error">{error}</p>}
             <button className="btn full" type="submit">{t("pr_send")}</button>
@@ -47,12 +47,12 @@ export default function PasswordReset() {
         {step === "reset" && (
           <form onSubmit={reset}>
             {info && <p className="info">{info}</p>}
-            {devCode && <p className="devcode">Mode démonstration : votre code est <b>{devCode}</b></p>}
+            {devCode && <p className="devcode">{t("pr_demo")} : votre code est <b>{devCode}</b></p>}
             <label>Code à 6 chiffres
               <input className="otp-input" inputMode="numeric" maxLength={6} value={code}
                      onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} required />
             </label>
-            <label>Nouveau mot de passe (8 caractères min.)
+            <label>{t("pr_new_pw")} (8 caractères min.)
               <input type="password" minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} required />
             </label>
             {error && <p className="error">{error}</p>}

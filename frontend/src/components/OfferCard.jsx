@@ -3,6 +3,7 @@ import Chips from "./Chips.jsx";
 import CompanyLogo from "./CompanyLogo.jsx";
 import MatchBar from "./MatchBar.jsx";
 import { isNew, splitSkills, timeAgo } from "../utils";
+import { t } from "../i18n.js";
 
 export default function OfferCard({ offer: o, role, applied, onApply, onToggleFav }) {
   const hasMatch = o.match_score !== null && o.match_score !== undefined;
@@ -21,13 +22,13 @@ export default function OfferCard({ offer: o, role, applied, onApply, onToggleFa
               <span className={`tag ${o.offer_type}`}>{o.offer_type}</span>
               {role === "candidate" && (
                 <button className={`heart ${o.is_favorite ? "on" : ""}`} onClick={() => onToggleFav && onToggleFav(o.id)}
-                        title="Ajouter aux favoris">{o.is_favorite ? "♥" : "♡"}</button>
+                        title={t("oc_fav")}>{o.is_favorite ? "♥" : "♡"}</button>
               )}
             </div>
           </div>
           <p className="muted">
             <Link className="plain" to={`/companies/${o.company_id}`}>{o.company_name}</Link>
-            {" · "}📍 {o.location || "Lieu non précisé"}{" · "}🕒 {timeAgo(o.created_at)}
+            {" · "}📍 {o.location || t("oc_no_place")}{" · "}🕒 {timeAgo(o.created_at)}
           </p>
           <p className="offer-desc">{desc}</p>
           {hasMatch
@@ -40,7 +41,7 @@ export default function OfferCard({ offer: o, role, applied, onApply, onToggleFa
             </>
           )}
           <div className="row end gap">
-            <Link className="link" to={`/offers/${o.id}`}>Voir l'offre</Link>
+            <Link className="link" to={`/offers/${o.id}`}>{t("oc_see")}</Link>
             {role === "candidate" && (applied
               ? <span className="tag done">✓ Déjà postulé</span>
               : <button className="btn" onClick={() => onApply && onApply(o)}>Postuler</button>)}

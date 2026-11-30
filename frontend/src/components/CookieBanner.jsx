@@ -15,7 +15,7 @@ export default function CookieBanner() {
   };
   return (
     <div className="cookie-banner" role="dialog" aria-label={t("ck_label")}>
-      <p>Nous utilisons uniquement le stockage nécessaire au fonctionnement du site (connexion, préférences). Avec votre accord, nous mesurons aussi l'audience pour améliorer le service. <Link to="/confidentialite">{t("ck_learn")}</Link>.</p>
+      <p>{t("ck_text")} <Link to="/confidentialite">{t("ck_learn")}</Link>.</p>
       <div className="cookie-actions">
         <button type="button" className="btn-outline" onClick={() => save("refused")}>{t("ck_refuse")}</button>
         <button type="button" className="btn" onClick={() => save("accepted")}>{t("ck_accept")}</button>

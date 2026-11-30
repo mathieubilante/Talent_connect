@@ -14,6 +14,7 @@ import Analytics from "./components/Analytics.jsx";
 import { PrivacyPage, TermsPage } from "./pages/Legal.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import api from "./api";
+import { t } from "./i18n.js";
 
 const Account = lazy(() => import("./pages/Account.jsx"));
 const Admin = lazy(() => import("./pages/Admin.jsx"));
@@ -56,14 +57,14 @@ export default function App() {
   }, [role, location.pathname]);
   return (
     <>
-      <a href="#contenu" className="skip-link">Aller au contenu</a>
+      <a href="#contenu" className="skip-link">{t("sk_skip")}</a>
       <Navbar />
       <OfflineBanner />
       {role && <IdleGuard />}
       {apiMisconfigured && (
         <div className="api-warning">
           ⚠️ Le serveur (API) n'est pas configuré pour ce site : l'inscription et la connexion ne peuvent pas fonctionner.
-          Ajoutez la variable <b>VITE_API_URL</b> dans Vercel puis redéployez (voir DEPLOIEMENT.md).
+          {t("cfg_help_a")} <b>VITE_API_URL</b> {t("cfg_help_b")} (DEPLOIEMENT.md).
         </div>
       )}
       <main className="container" id="contenu">
