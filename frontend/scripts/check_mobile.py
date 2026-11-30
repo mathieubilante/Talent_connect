@@ -60,7 +60,7 @@ with sync_playwright() as p:
     for lang in LANGS:
         for size_name, (w, h) in SIZES.items():
             ctx = browser.new_context(viewport={"width": w, "height": h})
-            ctx.add_init_script(f"localStorage.setItem('lang', '{lang}');")
+            ctx.add_init_script(f"localStorage.setItem('lang', '{lang}'); localStorage.setItem('welcomeSeen', '1'); localStorage.setItem('cookieConsent', 'refused');")
             page = ctx.new_page()
             for path in PAGES:
                 page.goto(BASE + path, wait_until="networkidle", timeout=90000)
@@ -78,7 +78,7 @@ with sync_playwright() as p:
             ctx.close()
     for lang in LANGS:
         ctx = browser.new_context(viewport={"width": 375, "height": 812})
-        ctx.add_init_script(f"localStorage.setItem('lang', '{lang}');")
+        ctx.add_init_script(f"localStorage.setItem('lang', '{lang}'); localStorage.setItem('welcomeSeen', '1'); localStorage.setItem('cookieConsent', 'refused');")
         problems += check_menu(ctx.new_page(), lang)
         ctx.close()
     browser.close()
