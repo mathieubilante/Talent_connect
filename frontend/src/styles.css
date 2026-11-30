@@ -576,3 +576,19 @@ table { max-width:100%; }
 .skill-chip { border:1px solid var(--line, #d7e2dd); background:var(--card); color:var(--text); border-radius:999px; padding:4px 10px; font-size:.82rem; cursor:pointer; }
 .skill-chip.on { background:#0b6b62; color:#fff; border-color:#0b6b62; }
 @media (min-width:900px) { .mm-overlay { display:none; } }
+
+/* Corrections v1.2.1 : cloche et bloc d'accueil sur téléphone */
+.notif-panel { width:340px; max-width:calc(100vw - 24px); }
+@media (max-width:900px) {
+  .notif-wrap { position:static; }
+  .notif-panel {
+    position:fixed; left:12px; right:12px; top:76px; width:auto; max-width:none;
+    max-height:70vh; overflow-y:auto;
+  }
+  .notif-item p { font-size:.95rem; }
+}
+@media (max-width:600px) {
+  .auth-side { padding:12px 16px; margin:0; }
+  .auth-side h2 { font-size:1.1rem; margin:0; }
+  .auth-side ul { display:none; }
+}
