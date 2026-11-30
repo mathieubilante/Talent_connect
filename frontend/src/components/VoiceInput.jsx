@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { getLang } from "../i18n.js";
+import { t } from "../i18n.js";
 
 /* Dictée vocale (Speech-to-Text du navigateur). Fonctionne sur Chrome, Edge et Android ;
    non disponible sur certains navigateurs : le bouton n'apparaît pas.

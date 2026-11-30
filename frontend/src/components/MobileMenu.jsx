@@ -5,7 +5,15 @@ import LangSwitch from "./LangSwitch.jsx";
 
 /* Menu plein écran sur téléphone : les fonctions regroupées par catégories, en grandes cases. */
 const ICON = { "/offers": "🔎", "/companies": "🏢", "/candidate": "👤", "/billing": "💳", "/kyc": "🪪", "/security": "🛡️",
-  "/account": "⚙️", "/notifications": "🔔", "/company": "🏢", "/import": "📥", "/admin": "🛠️", "/login": "🔑" };
+  "/account": "⚙️", "/notifications": "🔔", "/company": "🏢", "/import": "📥", "/admin": "🛠️", "/login": "🔑", "/parametres": "⚙️" };
+// Icônes des adresses avec paramètres (emplois, stages, inscription recruteur, inscription)
+const ICON_FULL = {
+  "/offers?offer_type=emploi": "💼",
+  "/offers?offer_type=stage": "🎓",
+  "/login?mode=register&role=company": "📢",
+  "/login?mode=register": "✨",
+};
+const iconFor = (to) => ICON_FULL[to] || ICON[to.split("?")[0]] || "•";
 
 const MENU = {
   candidate: [["/candidate", "menu_space"], ["/billing", "menu_subscription"], ["/kyc", "menu_documents"], ["/security", "menu_security"], ["/account", "menu_account"], ["/notifications", "menu_notifications"]],
@@ -18,7 +26,7 @@ function Tiles({ items, onPick }) {
     <div className="mm-grid">
       {items.map(([to, label]) => (
         <Link key={to + label} to={to} className="mm-tile" onClick={onPick}>
-          <span className="mm-ico">{ICON[to] || "•"}</span>
+          <span className="mm-ico">{iconFor(to)}</span>
           <span>{label}</span>
         </Link>
       ))}
@@ -55,8 +63,7 @@ export default function MobileMenu({ role, onClose, onLogout }) {
         )}
       </section>
       <section className="mm-section">
-        <h4>{t("mm_settings")}</h4>
-        <div className="mm-settings"><LangSwitch /><ThemeToggle /></div>
+        <Tiles items={[["/parametres", t("st_title")]]} onPick={onClose} />
       </section>
     </div>
   );

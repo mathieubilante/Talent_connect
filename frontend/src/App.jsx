@@ -13,6 +13,7 @@ import SubscriptionGate from "./components/SubscriptionGate.jsx";
 import Analytics from "./components/Analytics.jsx";
 import { PrivacyPage, TermsPage } from "./pages/Legal.jsx";
 import NotFound from "./pages/NotFound.jsx";
+import Settings from "./pages/Settings.jsx";
 import api from "./api";
 import { t } from "./i18n.js";
 
@@ -89,6 +90,7 @@ export default function App() {
           <Route path="/candidate" element={<Private role="candidate"><CandidateSpace /></Private>} />
           <Route path="/company" element={<Private role="company"><CompanySpace /></Private>} />
           <Route path="/admin" element={<Private role="admin"><Admin /></Private>} />
+          <Route path="/parametres" element={<Settings />} />
           <Route path="/confidentialite" element={<PrivacyPage />} />
           <Route path="/conditions" element={<TermsPage />} />
           <Route path="*" element={<NotFound />} />

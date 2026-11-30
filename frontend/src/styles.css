@@ -592,3 +592,7 @@ table { max-width:100%; }
   .auth-side h2 { font-size:1.1rem; margin:0; }
   .auth-side ul { display:none; }
 }
+
+
+/* Paramètres (v1.3) */
+.settings-link { font-size:1.15rem; text-decoration:none; padding:4px 8px; }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import api, { downloadDocument, errorMessage } from "../api";
+import { t } from "../i18n.js";
 
 const LABELS = { recue: t("ad_received"), preselectionnee: t("ad_preselected"), entretien: t("ad_interviews"), acceptee: t("ad_accepted"), refusee: t("ad_refused_plural") };
 

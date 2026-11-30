@@ -52,9 +52,8 @@ export default function Navbar() {
           {!role && <Link to="/login?mode=register&role=company" className="recruit">{t("nav_recruiters")}</Link>}
         </nav>
         <div className={`actions ${open ? "open" : ""}`}>
-          <LangSwitch />
+          <Link to="/parametres" className="settings-link" aria-label={t("st_title")} title={t("st_title")}>⚙️</Link>
           <InstallButton />
-          <ThemeToggle />
           {!role && (
             <>
               <Link to="/login" className="btn-outline">{t("nav_login")}</Link>

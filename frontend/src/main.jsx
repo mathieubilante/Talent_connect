@@ -2,6 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App.jsx";
+import ErrorBoundary from "./components/ErrorBoundary.jsx";
 import { applyMode, getMode } from "./components/ThemeSwitcher.jsx";
 import { applyLang, getLang } from "./i18n.js";
 import "./styles.css";
@@ -11,7 +12,7 @@ applyLang(getLang());   // langue et sens d'écriture (RTL pour l'arabe), avant 
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <BrowserRouter>
-    <App />
+    <ErrorBoundary><App /></ErrorBoundary>
   </BrowserRouter>
 );
 
