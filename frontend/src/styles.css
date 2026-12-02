@@ -596,3 +596,47 @@ table { max-width:100%; }
 
 /* Paramètres (v1.3) */
 .settings-link { font-size:1.15rem; text-decoration:none; padding:4px 8px; }
+
+.switch-row { display:flex; align-items:center; gap:10px; cursor:pointer; font-weight:600; }
+.switch-row input { width:18px; height:18px; }
+
+.steps-box { margin-bottom:12px; }
+.steps { list-style:none; padding:0; margin:6px 0 10px; display:grid; gap:6px; }
+.steps li { padding:6px 10px; border-radius:10px; background:var(--soft, #eef4f2); font-size:.95rem; }
+.steps li.done { color:#0b6b62; font-weight:600; }
+.steps li.current { border:1px solid #0b6b62; background:var(--card); font-weight:700; }
+.step-mark { display:inline-block; width:1.2em; }
+
+
+/* Découverte à l'accueil visiteur (v1.4) */
+.discover { margin:18px 0 6px; text-align:center; animation:fadeUp .6s ease both; }
+.discover-title { margin:0 0 12px; color:var(--blue); font-size:1.25rem; }
+.discover-sub { margin:16px 0 8px; font-size:1rem; color:var(--text); }
+.counters { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.counter { background:var(--card); border-radius:14px; padding:12px 6px; box-shadow:0 1px 6px rgba(20,40,60,.07); }
+.counter b { display:block; font-size:1.6rem; color:#0b6b62; font-variant-numeric:tabular-nums; }
+.counter span { font-size:.8rem; color:var(--muted); }
+.offer-strip { display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 2px 10px; text-align:start; }
+.strip-card { flex:0 0 220px; scroll-snap-align:start; background:var(--card); border-radius:14px; padding:12px; text-decoration:none; color:var(--text); box-shadow:0 1px 6px rgba(20,40,60,.08); transition:transform .2s ease; display:flex; flex-direction:column; gap:4px; }
+.strip-card:hover { transform:translateY(-3px); }
+.strip-card small { color:var(--muted); }
+.strip-type { font-size:.72rem; font-weight:700; color:#b45309; text-transform:uppercase; letter-spacing:.04em; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce) {
+  .discover, .strip-card { animation:none; transition:none; }
+}
+
+
+/* Accueil visiteur compact (v1.4.1) */
+.discover { margin:12px 0 0; }
+.discover-title { margin:0 0 8px; font-size:1.05rem; }
+.discover-sub { margin:10px 0 6px; font-size:.95rem; }
+.counters { gap:6px; }
+.counter { padding:8px 4px; border-radius:12px; }
+.counter b { font-size:1.25rem; }
+.counter span { font-size:.72rem; }
+.offer-strip { padding:2px 2px 6px; }
+.strip-card { flex:0 0 170px; padding:9px 10px; gap:2px; }
+.strip-card b { font-size:.9rem; line-height:1.25; }
+.strip-card small { font-size:.75rem; }
+.strip-type { font-size:.66rem; }

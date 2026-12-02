@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { t } from "../i18n.js";
+import Discover from "../components/Discover.jsx";
 import Seo from "../components/Seo.jsx";
 
 /* Accueil des visiteurs : court, clair, avec les deux actions principales dès le premier écran. */
@@ -17,11 +18,7 @@ export default function Landing() {
         </div>
         <Link to="/offers" className="link landing-browse">{t("btn_browse")}</Link>
       </div>
-      <ul className="landing-points">
-        <li>{t("landing_f1")}</li>
-        <li>{t("landing_f2")}</li>
-        <li>{t("landing_f3")}</li>
-      </ul>
+      <Discover />
     </section>
   );
 }

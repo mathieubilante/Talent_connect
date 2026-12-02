@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { apiMisconfigured, getRole } from "./api";
 import Chatbot from "./components/Chatbot.jsx";
@@ -101,7 +101,7 @@ export default function App() {
       <SubscriptionGate />
       <CookieBanner />
       <Analytics />
-      {role !== "admin" && <Chatbot />}
+      {role && role !== "admin" && <Chatbot />}
       <SiteFooter />
     </>
   );

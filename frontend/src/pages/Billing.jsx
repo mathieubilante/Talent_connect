@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import api, { errorMessage } from "../api";
 import { t } from "../i18n.js";
+import SubscriptionSteps from "../components/SubscriptionSteps.jsx";
 
 const fcfa = (n) => `${new Intl.NumberFormat("fr-FR").format(n)} FCFA`;
 const STATUS = { paid: ["Payé", "tag st-acceptee"], failed: ["Échoué", "tag st-refusee"], pending: [t("bi_pending"), "tag st-preselectionnee"], cancelled: [t("bi_cancelled"), "tag"] };
@@ -64,6 +65,7 @@ export default function Billing() {
 
       {!plans.can_checkout && (
         <div className="card">
+          <SubscriptionSteps status={plans.account_status} />
           <h3>{t("bi_unavailable")}</h3>
           <p className="muted">{plans.reason}</p>
           {plans.account_status === "pending" && <Link to="/kyc" className="btn">{t("bi_send_docs")}</Link>}
