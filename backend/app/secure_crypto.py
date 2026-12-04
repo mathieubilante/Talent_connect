@@ -64,3 +64,60 @@ def redact(data: Any) -> Any:
     if isinstance(data, list):
         return [redact(x) for x in data]
     return data
+
+
+# ---------------------------------------------------------------------------
+# Gestion des clés : rotation. Chaque donnée porte l'identifiant de la clé qui l'a chiffrée.
+# Un anneau de clés (DATA_ENCRYPTION_KEYS = "id1:clé1,id2:clé2") : la PREMIÈRE est la clé active
+# (utilisée pour chiffrer) ; les autres servent à déchiffrer les anciennes données.
+# ---------------------------------------------------------------------------
+VERSION2 = b"TC2"
+
+
+def parse_keyring(spec: str) -> dict:
+    """Lit « id1:clé1,id2:clé2 ». Lève une erreur si le format ou une clé est invalide."""
+    ring = {}
+    for item in [x.strip() for x in (spec or "").split(",") if x.strip()]:
+        if ":" not in item:
+            raise ValueError("Format attendu : identifiant:clé, séparés par des virgules")
+        kid, b64 = item.split(":", 1)
+        if not kid.isalnum() or len(kid) > 16:
+            raise ValueError("Identifiant de clé invalide (lettres et chiffres, 16 caractères maximum)")
+        if kid in ring:
+            raise ValueError("Identifiant de clé en double")
+        ring[kid] = load_key(b64)
+    if not ring:
+        raise ValueError("Aucune clé fournie")
+    return ring
+
+
+def seal(plaintext: bytes, keys, context: str) -> bytes:
+    """Chiffre avec la clé active. « keys » : une clé (bytes, format TC1) ou un anneau (dict, format TC2)."""
+    if isinstance(keys, bytes):
+        return encrypt(plaintext, keys, context)
+    kid, key = next(iter(keys.items()))
+    kid_b = kid.encode()
+    nonce = os.urandom(NONCE_BYTES)
+    ciphertext = AESGCM(key).encrypt(nonce, plaintext, context.encode() + b"|" + kid_b)
+    return VERSION2 + bytes([len(kid_b)]) + kid_b + nonce + ciphertext
+
+
+def open_sealed(blob: bytes, keys, context: str) -> bytes:
+    """Déchiffre un message TC1 ou TC2, avec la clé correspondante de l'anneau."""
+    if blob.startswith(VERSION):
+        key = keys if isinstance(keys, bytes) else next(iter(keys.values()))
+        return decrypt(blob, key, context)
+    if blob.startswith(VERSION2):
+        if isinstance(keys, bytes):
+            raise ValueError("Cette donnée a été chiffrée avec une clé nommée : l'anneau de clés est requis")
+        n = blob[3]
+        kid = blob[4:4 + n].decode("ascii", errors="replace")
+        if kid not in keys:
+            raise ValueError(f"Clé « {kid} » absente de l'anneau : rotation incomplète")
+        body = blob[4 + n:]
+        nonce, ciphertext = body[:NONCE_BYTES], body[NONCE_BYTES:]
+        try:
+            return AESGCM(keys[kid]).decrypt(nonce, ciphertext, context.encode() + b"|" + kid.encode())
+        except InvalidTag as exc:
+            raise ValueError("Données altérées, clé incorrecte ou mauvais contexte") from exc
+    raise ValueError("Format de données chiffrées non reconnu")

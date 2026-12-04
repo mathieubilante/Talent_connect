@@ -4,7 +4,7 @@ import json
 import zipfile
 from typing import Dict
 
-from .secure_crypto import decrypt, encrypt, sha256_bytes
+from .secure_crypto import open_sealed, seal, sha256_bytes
 
 BACKUP_CONTEXT = "backup-v1"
 
@@ -17,7 +17,7 @@ def make_backup(files: Dict[str, bytes], key: bytes) -> tuple:
         for name, content in files.items():
             zf.writestr(name, content)
             manifest["files"][name] = sha256_bytes(content)
-    sealed = encrypt(buf.getvalue(), key, BACKUP_CONTEXT)
+    sealed = seal(buf.getvalue(), key, BACKUP_CONTEXT)
     manifest["archive_sha256"] = sha256_bytes(sealed)
     return sealed, manifest
 
@@ -26,7 +26,7 @@ def restore_backup(sealed: bytes, manifest: dict, key: bytes) -> Dict[str, bytes
     """Vérifie l'archive puis retourne les fichiers. Lève ValueError si la moindre donnée ne correspond pas."""
     if sha256_bytes(sealed) != manifest.get("archive_sha256"):
         raise ValueError("Sauvegarde altérée : l'empreinte de l'archive ne correspond pas")
-    plain = decrypt(sealed, key, BACKUP_CONTEXT)
+    plain = open_sealed(sealed, key, BACKUP_CONTEXT)
     files = {}
     with zipfile.ZipFile(io.BytesIO(plain)) as zf:
         for name in zf.namelist():

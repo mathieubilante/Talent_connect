@@ -3,6 +3,14 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App.jsx";
 import ErrorBoundary from "./components/ErrorBoundary.jsx";
+
+// Après une mise en ligne, une ancienne page peut demander un fichier qui n'existe plus : on recharge une seule fois.
+window.addEventListener("vite:preloadError", () => {
+  if (!sessionStorage.getItem("reloaded-after-deploy")) {
+    sessionStorage.setItem("reloaded-after-deploy", "1");
+    window.location.reload();
+  }
+});
 import { applyMode, getMode } from "./components/ThemeSwitcher.jsx";
 import { applyLang, getLang } from "./i18n.js";
 import "./styles.css";

@@ -324,3 +324,14 @@ class ApplicationMessage(Base):
     sender_user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     body = Column(Text, nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow)
+
+
+class AuditLog(Base):
+    """Journal des opérations sensibles : qui a fait quoi, sur quoi, et quand. Lecture réservée à l'administrateur."""
+    __tablename__ = "audit_log"
+    id = Column(Integer, primary_key=True)
+    actor_id = Column(Integer, nullable=True, index=True)
+    action = Column(String(60), nullable=False)
+    target = Column(String(200), default="")
+    details = Column(String(500), default="")
+    created_at = Column(DateTime, default=datetime.utcnow, index=True)

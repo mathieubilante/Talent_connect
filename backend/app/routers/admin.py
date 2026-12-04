@@ -89,3 +89,11 @@ def admin_set_status(user_id: int, data: StatusChangeIn,
            + (f" Motif : {data.reason}" if data.status == "rejected" and data.reason else ""))
     db.commit()
     return {"user_id": target.id, "status": acc.status}
+
+
+@router.get("/admin/audit")
+def audit_list(admin: models.User = Depends(require_role(models.Role.admin)), db: Session = Depends(get_db)):
+    """Derniers événements du journal d'audit (lecture seule, administrateur uniquement)."""
+    rows = db.query(models.AuditLog).order_by(models.AuditLog.id.desc()).limit(200).all()
+    return [{"id": r.id, "actor_id": r.actor_id, "action": r.action, "target": r.target,
+             "details": r.details, "created_at": r.created_at.isoformat() if r.created_at else ""} for r in rows]

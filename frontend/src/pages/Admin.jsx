@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import api, { downloadDocument, errorMessage } from "../api";
 import { t } from "../i18n.js";
+import AuditCard from "../components/AuditCard.jsx";
+import BackupCard from "../components/BackupCard.jsx";
 
 const LABELS = { recue: t("ad_received"), preselectionnee: t("ad_preselected"), entretien: t("ad_interviews"), acceptee: t("ad_accepted"), refusee: t("ad_refused_plural") };
 
@@ -53,6 +55,8 @@ export default function Admin() {
   return (
     <>
       <h2>📊 Administration</h2>
+      <AuditCard />
+      <BackupCard />
       <div className="kpis">
         <div className="card kpi"><b>{stats.users}</b><span>{t("ad_users")}</span></div>
         <div className="card kpi"><b>{stats.offers_active}</b><span>{t("co_kpi_active")}</span></div>

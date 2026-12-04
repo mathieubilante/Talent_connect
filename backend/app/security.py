@@ -18,12 +18,46 @@ from .sessions import validate_session
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
 
 
+# Argon2id (recommandé) quand la bibliothèque argon2-cffi est installée ; bcrypt sinon, et pour les anciens comptes.
+try:
+    from argon2 import PasswordHasher
+    from argon2.exceptions import InvalidHashError, VerifyMismatchError
+    _ARGON2 = PasswordHasher()
+except ImportError:  # bibliothèque absente : on garde bcrypt, sans rien casser
+    _ARGON2 = None
+
+
+def argon2_available() -> bool:
+    return _ARGON2 is not None
+
+
 def hash_password(password: str) -> str:
+    if _ARGON2 is not None:
+        return _ARGON2.hash(password)            # Argon2id, sel unique généré automatiquement
     return bcrypt.hashpw(password.encode(), bcrypt.gensalt()).decode()
 
 
 def verify_password(password: str, hashed: str) -> bool:
+    if hashed.startswith("$argon2"):
+        if _ARGON2 is None:
+            return False                         # compte Argon2 sans bibliothèque : on ne peut pas vérifier
+        try:
+            return _ARGON2.verify(hashed, password)
+        except (VerifyMismatchError, InvalidHashError):
+            return False
     return bcrypt.checkpw(password.encode(), hashed.encode())
+
+
+def needs_rehash(hashed: str) -> bool:
+    """Vrai si le mot de passe doit être recalculé avec Argon2id (ancien bcrypt, ou paramètres dépassés)."""
+    if _ARGON2 is None:
+        return False
+    if not hashed.startswith("$argon2"):
+        return True
+    try:
+        return _ARGON2.check_needs_rehash(hashed)
+    except InvalidHashError:
+        return True
 
 
 def create_access_token(user_id: int, role: str, sid: str) -> str:

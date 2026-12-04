@@ -105,6 +105,8 @@ def admin_security(admin: models.User = Depends(require_role(models.Role.admin))
 def unlock(data: schemas.UnlockIn, admin: models.User = Depends(require_role(models.Role.admin)),
            db: Session = Depends(get_db)):
     """Débloque un identifiant verrouillé (efface ses tentatives récentes)."""
+    from ..audit import audit
+    audit(admin.id, "deblocage", data.identifier.strip().lower())
     ident = data.identifier.strip().lower()
     n = (db.query(models.LoginAttempt).filter(models.LoginAttempt.identifier == ident,
                                               models.LoginAttempt.created_at >= datetime.utcnow() - timedelta(minutes=FAILURE_WINDOW_MIN))

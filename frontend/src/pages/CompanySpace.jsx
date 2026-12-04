@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import api, { errorMessage } from "../api";
+import api, { errorMessage, downloadExport } from "../api";
 import Conversation from "../components/Conversation.jsx";
 import { t } from "../i18n.js";
 import Chips from "../components/Chips.jsx";
@@ -49,6 +49,15 @@ export default function CompanySpace() {
   return (
     <>
       <h2>{t("co_space")}</h2>
+      <div className="card export-bar">
+        <strong>{t("ex_title")}</strong>
+        <div className="export-btns">
+          <button type="button" className="btn-outline" onClick={() => downloadExport("/export/offers?format=csv", "offres.csv").catch(() => {})}>{t("ex_offers_csv")}</button>
+          <button type="button" className="btn-outline" onClick={() => downloadExport("/export/offers?format=xlsx", "offres.xlsx").catch(() => {})}>{t("ex_offers_xlsx")}</button>
+          <button type="button" className="btn-outline" onClick={() => downloadExport("/export/applications?format=csv", "candidatures.csv").catch(() => {})}>{t("ex_apps_csv")}</button>
+          <button type="button" className="btn-outline" onClick={() => downloadExport("/export/applications?format=xlsx", "candidatures.xlsx").catch(() => {})}>{t("ex_apps_xlsx")}</button>
+        </div>
+      </div>
       <div className="tabs">{tabs.map(([k, l]) => <button key={k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{l}</button>)}</div>
       {message && <p className="info">{message}</p>}
 

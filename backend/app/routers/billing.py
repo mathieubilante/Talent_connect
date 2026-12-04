@@ -63,6 +63,8 @@ def checkout(data: schemas.CheckoutIn, user: models.User = Depends(get_user_unre
 def simulate(payment_id: int, data: schemas.SimulatePaymentIn,
              user: models.User = Depends(get_user_unrestricted), db: Session = Depends(get_db)):
     """Paiement de démonstration : n'existe que tant que PAYMENT_PROVIDER=simulated."""
+    from ..audit import audit
+    audit(user.id, "paiement_simule", payment_id, {"issue": data.outcome})
     _not_admin(user)
     if PAYMENT_PROVIDER != "simulated":
         raise HTTPException(404, "Le paiement simulé est désactivé")

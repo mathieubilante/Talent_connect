@@ -640,3 +640,8 @@ table { max-width:100%; }
 .strip-card b { font-size:.9rem; line-height:1.25; }
 .strip-card small { font-size:.75rem; }
 .strip-type { font-size:.66rem; }
+
+.export-bar { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+.export-btns { display:flex; gap:8px; flex-wrap:wrap; }
+@media (max-width:600px) { .export-btns button { flex:1 1 45%; } }
+.bk-row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; padding:6px 0; border-bottom:1px solid var(--line, #e6ecf1); }

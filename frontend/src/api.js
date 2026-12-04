@@ -80,3 +80,16 @@ export async function serverLogout() {
   try { await api.post("/auth/logout"); } catch { /* déjà déconnecté */ }
   clearSession();
 }
+
+// Téléchargement d'un export (CSV ou Excel), avec le jeton de connexion.
+export async function downloadExport(path, filename) {
+  const res = await api.get(path, { responseType: "blob" });
+  const url = URL.createObjectURL(res.data);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}

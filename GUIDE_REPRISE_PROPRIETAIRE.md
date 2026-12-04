@@ -58,6 +58,10 @@ Optionnelles : `GOOGLE_CLIENT_ID` (connexion Google), `TWILIO_*` (SMS), `TELEGRA
 2. Render et Vercel redéploient automatiquement.
 3. Vérifier `https://VOTRE-API/health` : la réponse doit être `{"status":"ok","database":"ok"}`.
 
-## 8. Sauvegardes
+## 8. Sauvegardes et clés
+- **Rotation des clés** : `DATA_ENCRYPTION_KEYS` = `nouvelle:CLÉ_NOUVELLE,ancienne:CLÉ_ANCIENNE`. La **première** clé chiffre les nouvelles sauvegardes ; les anciennes restent lisibles tant qu'elles figurent dans la liste. Ne retirez une clé qu'après avoir vérifié qu'aucune sauvegarde ne l'utilise plus.
+- **Important** : conservez toutes les clés, dans un endroit sûr et séparé. Une clé perdue rend les sauvegardes qui l'utilisent illisibles.
+- **Automatique** : définir `BACKUP_ENABLED=true` (et `DATA_ENCRYPTION_KEY`). Une sauvegarde chiffrée est créée chaque nuit à l'heure `BACKUP_HOUR` (défaut 2 h), vérifiée immédiatement, et seules les `BACKUP_KEEP` plus récentes (défaut 7) sont conservées.
+- **Limites** : sur un hébergement gratuit, le service peut être endormi (pas de sauvegarde pendant la nuit) et le disque peut être effacé à chaque mise en ligne. Pour une base PostgreSQL, utilisez aussi les sauvegardes de l'hébergeur de la base. Une sauvegarde hors de l'hébergeur reste à prévoir.
 - Lancer `4_SAUVEGARDER.bat` régulièrement (nécessite `DATA_ENCRYPTION_KEY`).
 - Tester une restauration avec `python -m tools.restore <dossier>` avant d'en avoir besoin.

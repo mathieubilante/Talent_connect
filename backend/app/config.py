@@ -70,3 +70,18 @@ BREVO_SENDER_NAME = os.getenv("BREVO_SENDER_NAME", "TalentConnect").strip()
 #   python -c "from app.secure_crypto import generate_key_b64; print(generate_key_b64())"
 # Sans clé, les sauvegardes chiffrées ne peuvent pas être créées (refus explicite).
 DATA_ENCRYPTION_KEY = os.getenv("DATA_ENCRYPTION_KEY", "").strip()
+
+# --- Sauvegarde automatique (quotidienne, chiffrée, vérifiée) ---
+BACKUP_ENABLED = os.getenv("BACKUP_ENABLED", "false").strip().lower() == "true"
+BACKUP_HOUR = int(os.getenv("BACKUP_HOUR", "2"))          # heure locale du serveur (UTC sur Render)
+BACKUP_KEEP = int(os.getenv("BACKUP_KEEP", "7"))          # nombre de sauvegardes conservées
+BACKUP_DIR = os.getenv("BACKUP_DIR", "sauvegardes_auto")
+
+RESTORE_PENDING_DIR = os.getenv("RESTORE_PENDING_DIR", "restauration_en_attente")
+
+# Anneau de clés pour la rotation : « id1:clé1,id2:clé2 ». La première est la clé active.
+# Si défini, il remplace DATA_ENCRYPTION_KEY pour les sauvegardes et la restauration.
+DATA_ENCRYPTION_KEYS = os.getenv("DATA_ENCRYPTION_KEYS", "").strip()
+
+# Anneau de clés pour les documents d'identité : « id1:clé1,id2:clé2 ». La première chiffre les nouveaux documents.
+KYC_ENCRYPTION_KEYS = os.getenv("KYC_ENCRYPTION_KEYS", "").strip()

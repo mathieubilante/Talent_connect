@@ -144,6 +144,10 @@ def login(request: Request, form: OAuth2PasswordRequestForm = Depends(),
         record_attempt(db, ident, ip, False, user)
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Identifiant ou mot de passe incorrect")
     record_attempt(db, ident, ip, True, user)
+    from ..security import needs_rehash
+    if needs_rehash(user.password_hash):            # mise à niveau vers Argon2id, sans rien demander à l'utilisateur
+        user.password_hash = hash_password(form.password)
+        db.commit()
     contact = _contact(db, user)
     if contact is not None and not contact.verified:
         raise HTTPException(status.HTTP_403_FORBIDDEN,
@@ -270,6 +274,8 @@ def password_reset(data: schemas.PasswordResetIn, db: Session = Depends(get_db))
         raise HTTPException(400, "Code incorrect ou expiré.")
     check_otp(db, user, contact, data.code.strip())          # même contrôle que la connexion par code
     user.password_hash = hash_password(data.new_password)
+    from ..audit import audit
+    audit(user.id, "mot_de_passe_reinitialise", user.id)
     db.query(models.UserSession).filter(models.UserSession.user_id == user.id,
                                         models.UserSession.revoked_at.is_(None)).update(
         {"revoked_at": datetime.utcnow(), "revoked_reason": "password_reset"}, synchronize_session=False)

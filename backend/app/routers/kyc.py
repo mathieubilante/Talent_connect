@@ -205,6 +205,8 @@ def admin_list(admin: models.User = Depends(require_role(models.Role.admin)), db
 def review_document(doc_id: int, data: schemas.DocumentReviewIn, request: Request,
                     admin: models.User = Depends(require_role(models.Role.admin)), db: Session = Depends(get_db)):
     """Valide ou refuse un document (le refus exige un motif ; l'utilisateur pourra le remplacer)."""
+    from ..audit import audit
+    audit(admin.id, "examen_document", doc_id, {"decision": data.decision})
     doc = db.get(models.KycDocument, doc_id)
     if not doc:
         raise HTTPException(404, "Document introuvable")
@@ -229,6 +231,8 @@ def review_document(doc_id: int, data: schemas.DocumentReviewIn, request: Reques
 def decide_account(user_id: int, data: schemas.AccountDecisionIn, request: Request,
                    admin: models.User = Depends(require_role(models.Role.admin)), db: Session = Depends(get_db)):
     """Décision finale sur le compte : valider (tous les documents doivent être validés) ou refuser (motif obligatoire)."""
+    from ..audit import audit
+    audit(admin.id, "decision_compte", user_id, {"decision": data.decision})
     target = db.get(models.User, user_id)
     if not target or target.role == models.Role.admin:
         raise HTTPException(404, "Utilisateur introuvable")
