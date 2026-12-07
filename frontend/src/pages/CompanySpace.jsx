@@ -54,6 +54,8 @@ export default function CompanySpace() {
         <div className="export-btns">
           <button type="button" className="btn-outline" onClick={() => downloadExport("/export/offers?format=csv", "offres.csv").catch(() => {})}>{t("ex_offers_csv")}</button>
           <button type="button" className="btn-outline" onClick={() => downloadExport("/export/offers?format=xlsx", "offres.xlsx").catch(() => {})}>{t("ex_offers_xlsx")}</button>
+          <button type="button" className="btn-outline" onClick={() => downloadExport("/export/offers?format=ods", "offres.ods").catch(() => {})}>{t("ex_offers_ods")}</button>
+          <button type="button" className="btn-outline" onClick={() => downloadExport("/export/offers?format=yaml", "offres.yaml").catch(() => {})}>{t("ex_offers_yaml")}</button>
           <button type="button" className="btn-outline" onClick={() => downloadExport("/export/applications?format=csv", "candidatures.csv").catch(() => {})}>{t("ex_apps_csv")}</button>
           <button type="button" className="btn-outline" onClick={() => downloadExport("/export/applications?format=xlsx", "candidatures.xlsx").catch(() => {})}>{t("ex_apps_xlsx")}</button>
         </div>
@@ -75,7 +77,7 @@ export default function CompanySpace() {
             <div className="row">
               <div><h3>{a.candidate_name || t("co_candidate_default")}</h3>
                 <p className="muted">{a.candidate_education || "Formation non précisée"} · pour « {a.offer_title} »</p></div>
-              <select value={a.status} onChange={(e) => changeStatus(a.id, e.target.value)}>
+              <select aria-label={t("bi_status")} value={a.status} onChange={(e) => changeStatus(a.id, e.target.value)}>
                 {STATUSES.map(([v, l]) => <option key={v} value={v}>{t(l)}</option>)}
               </select>
             </div>
@@ -109,7 +111,7 @@ export default function CompanySpace() {
 
       {tab === "talents" && (<>
         <p className="muted">🤖 {t("co_talents_hint")}</p>
-        <select value={talentOffer} onChange={(e) => findTalents(e.target.value)}>
+        <select aria-label={t("ct_offer")} value={talentOffer} onChange={(e) => findTalents(e.target.value)}>
           <option value="">{t("co_select_offer")}</option>
           {active.map((o) => <option key={o.id} value={o.id}>{o.title}</option>)}
         </select>

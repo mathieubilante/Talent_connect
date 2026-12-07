@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { API_URL } from "../api";
 import api, { errorMessage, saveSession } from "../api";
 import { t } from "../i18n.js";
 import { contactError, passwordError } from "../validate.js";
@@ -27,6 +28,7 @@ export default function Login() {
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
   const [googleId, setGoogleId] = useState("");
+  const [oauth, setOauth] = useState({ github: false, linkedin: false });
   const googleRef = useRef(null);
   const roleRef = useRef(form.role);
   const isLogin = mode === "login";
@@ -41,7 +43,7 @@ export default function Login() {
   useEffect(() => { roleRef.current = form.role; }, [form.role]);
 
   useEffect(() => {
-    api.get("/auth/config").then((r) => setGoogleId(r.data.google_client_id || "")).catch(() => {});
+    api.get("/auth/config").then((r) => { setGoogleId(r.data.google_client_id || ""); setOauth({ github: !!r.data.github_enabled, linkedin: !!r.data.linkedin_enabled }); }).catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -153,7 +155,7 @@ export default function Login() {
           <h2>{t("enter_code")}</h2>
           {info && <p className="info">{info}</p>}
           {otp.devCode && <p className="devcode">{t("demo_code_is")} <b>{otp.devCode}</b></p>}
-          <input className="otp-input" inputMode="numeric" maxLength={6} autoFocus placeholder="000000"
+          <input className="otp-input" inputMode="numeric" maxLength={6} autoFocus placeholder="000000" aria-label={t("otp_code_label")}
                  value={otp.code} onChange={(e) => { const v = e.target.value.replace(/\D/g, ""); setOtp((o) => ({ ...o, code: v })); }} required />
           {error && <p className="error">{error}</p>}
           <button className="btn full" type="submit" disabled={otp.code.length !== 6}>{t("verify")}</button>
@@ -190,6 +192,15 @@ export default function Login() {
         {googleId && (
           <>
             <div ref={googleRef} className="google-btn" />
+            <div className="or"><span>{t("or")}</span></div>
+          </>
+        )}
+        {(oauth.github || oauth.linkedin) && (
+          <>
+            <div className="oauth-row">
+              {oauth.github && <a className="oauth-btn" href={`${API_URL}/auth/oauth/github/start?role=${roleRef.current}`}>{t("oa_github")}</a>}
+              {oauth.linkedin && <a className="oauth-btn" href={`${API_URL}/auth/oauth/linkedin/start?role=${roleRef.current}`}>{t("oa_linkedin")}</a>}
+            </div>
             <div className="or"><span>{t("or")}</span></div>
           </>
         )}

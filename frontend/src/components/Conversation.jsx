@@ -49,7 +49,7 @@ export default function Conversation({ applicationId }) {
         <div ref={endRef} />
       </div>
       <form className="conv-form" onSubmit={send}>
-        <textarea rows={2} maxLength={2000} value={text} placeholder={t("msg_placeholder")}
+        <textarea rows={2} maxLength={2000} value={text} placeholder={t("msg_placeholder")} aria-label={t("msg_placeholder")}
                   onChange={(e) => setText(e.target.value)} />
         <button className="btn" type="submit" disabled={sending || !text.trim()}>{t("msg_send")}</button>
       </form>

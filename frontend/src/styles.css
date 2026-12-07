@@ -645,3 +645,13 @@ table { max-width:100%; }
 .export-btns { display:flex; gap:8px; flex-wrap:wrap; }
 @media (max-width:600px) { .export-btns button { flex:1 1 45%; } }
 .bk-row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; padding:6px 0; border-bottom:1px solid var(--line, #e6ecf1); }
+
+.oauth-row { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-bottom:10px; }
+.oauth-btn { flex:1 1 200px; text-align:center; padding:10px 14px; border-radius:12px; border:1px solid var(--line, #d7e2dd); background:var(--card); color:var(--text); text-decoration:none; font-weight:600; }
+
+.voice-wrap { position:fixed; bottom:16px; inset-inline-start:16px; z-index:80; display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
+.voice-btn { width:46px; height:46px; border-radius:999px; border:0; background:var(--card); box-shadow:0 2px 8px rgba(20,40,60,.2); font-size:1.2rem; cursor:pointer; }
+.voice-btn.on { background:#b45309; animation:pulse 1.2s infinite; }
+.voice-msg { background:var(--card); color:var(--text); padding:6px 10px; border-radius:10px; font-size:.85rem; box-shadow:0 2px 8px rgba(20,40,60,.15); max-width:240px; }
+@keyframes pulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .voice-btn.on { animation:none; } }

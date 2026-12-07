@@ -8,7 +8,14 @@ TODAY = date(2026, 11, 19)
 def test_format_reel_du_fichier():
     assert detect_format(b"titre,type\nA,stage\n") == "csv"
     assert detect_format("titre;type\n".encode("utf-8-sig")) == "csv"
-    assert detect_format(b"PK\x03\x04rest") == "xlsx"
+    # une archive quelconque n'est PAS un Excel : elle est traitée comme une archive ZIP
+    assert detect_format(b"PK\x03\x04rest") == "zip"
+    # un vrai Excel est reconnu à sa structure (xl/workbook.xml)
+    import io, zipfile
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("xl/workbook.xml", "<workbook/>")
+    assert detect_format(buf.getvalue()) == "xlsx"
     assert detect_format(b"MZ\x90\x00\x03\x00") is None          # exécutable renommé en .csv : refusé
     assert detect_format(b"\xff\xfe\x00\x01") is None
 

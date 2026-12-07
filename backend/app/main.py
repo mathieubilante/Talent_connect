@@ -7,7 +7,7 @@ from . import models
 from .config import (ADMIN_EMAIL, ADMIN_PASSWORD, ADMIN_PASSWORD_FROM_ENV, CORS_ORIGINS, DATABASE_URL,
                      KYC_ENCRYPTION_KEY, OTP_DEV_MODE, SECRET_KEY, SEED_DEMO_DATA)
 from .database import Base, SessionLocal, engine
-from .routers import (account, admin, applications, assistant, auth, billing, favorites, exports, imports, kyc, messages, restore,
+from .routers import (account, admin, applications, assistant, auth, billing, favorites, exports, imports, kyc, messages, restore, oauth,
                       notifications, offers, profiles, public, recommendations, security_center)
 from .security import hash_password, verify_password
 from .http_security import apply_security_headers
@@ -53,14 +53,14 @@ def _collect_backup_files() -> dict:
 
 
 def _start_backup() -> None:
-    from .config import BACKUP_ENABLED, BACKUP_HOUR, BACKUP_KEEP, BACKUP_DIR, DATA_ENCRYPTION_KEY, DATA_ENCRYPTION_KEYS
+    from .config import BACKUP_ENABLED, BACKUP_HOUR, BACKUP_KEEP, BACKUP_DIR
+    from .key_provider import keyring_for
     if not BACKUP_ENABLED:
         return
-    if not DATA_ENCRYPTION_KEY and not DATA_ENCRYPTION_KEYS:
+    keys = keyring_for("backup")
+    if not keys:
         print("[SAUVEGARDE] désactivée : aucune clé de chiffrement définie (une sauvegarde doit être chiffrée).", flush=True)
         return
-    from .secure_crypto import load_key, parse_keyring
-    keys = parse_keyring(DATA_ENCRYPTION_KEYS) if DATA_ENCRYPTION_KEYS else load_key(DATA_ENCRYPTION_KEY)
     if DATABASE_URL.startswith("postgresql"):
         print("[SAUVEGARDE] base PostgreSQL : utilisez les sauvegardes de l'hébergeur de la base en plus de ce mécanisme.", flush=True)
     from .backup_scheduler import start_scheduler
@@ -101,7 +101,7 @@ if SEED_DEMO_DATA:
 
 app = FastAPI(title="TalentConnect API",
               description="Plateforme intelligente de recrutement, d'emploi et de gestion des stages",
-              version="1.5.1")
+              version="1.6.2")
 
 app.add_middleware(CORSMiddleware, allow_origins=CORS_ORIGINS,
                    allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
@@ -122,7 +122,7 @@ async def _security_headers(request, call_next):
     return response
 
 
-for r in (auth, account, profiles, offers, applications, messages, exports, restore, favorites, notifications,
+for r in (auth, account, profiles, offers, applications, messages, exports, restore, oauth, favorites, notifications,
           recommendations, assistant, admin, kyc, public, billing, security_center, imports):
     app.include_router(r.router)
 app.include_router(kyc.admin_router)
@@ -132,7 +132,7 @@ app.include_router(security_center.admin_router)
 
 @app.get("/", tags=["Santé"])
 def root():
-    return {"app": "TalentConnect API", "version": "1.5.1", "status": "ok", "docs": "/docs"}
+    return {"app": "TalentConnect API", "version": "1.6.2", "status": "ok", "docs": "/docs"}
 
 
 @app.get("/health", tags=["Santé"])

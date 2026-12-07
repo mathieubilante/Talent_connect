@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 from .. import models, schemas
 from ..account_rules import trial_info
 from ..accounts import account_payload, get_or_create_account, record_login
-from ..config import DEFAULT_COUNTRY_CODE, GOOGLE_CLIENT_ID, OTP_DEV_MODE
+from ..config import DEFAULT_COUNTRY_CODE, GOOGLE_CLIENT_ID, GITHUB_CLIENT_ID, LINKEDIN_CLIENT_ID, OTP_DEV_MODE
 from ..database import get_db
 from ..google_auth import verify_google_credential
 from ..otp import check_otp, create_and_send_otp
@@ -170,30 +170,29 @@ def _ensure_not_rejected(db: Session, user: models.User) -> None:
 @router.get("/config")
 def public_config():
     """Réglages publics utiles au site (identifiant Google pour afficher le bouton)."""
-    return {"google_client_id": GOOGLE_CLIENT_ID or "", "session_idle_minutes": SESSION_IDLE_MINUTES}
+    return {"google_client_id": GOOGLE_CLIENT_ID or "", "session_idle_minutes": SESSION_IDLE_MINUTES,
+            "github_enabled": bool(GITHUB_CLIENT_ID), "linkedin_enabled": bool(LINKEDIN_CLIENT_ID)}
 
 
-@router.post("/google", response_model=schemas.TokenOut)
-def google_login(data: schemas.GoogleLoginIn, request: Request, db: Session = Depends(get_db)):
-    """Connexion ou inscription avec Google. L'adresse Google étant vérifiée par Google, aucun code OTP n'est demandé."""
-    info = verify_google_credential(data.credential)
-    email = info["email"].lower()
+def social_login(db: Session, request: Request, email: str, name, role: str):
+    """Connexion ou inscription après vérification de l'adresse par le fournisseur (Google, GitHub, LinkedIn)."""
+    email = email.lower()
     user = db.query(models.User).filter(func.lower(models.User.email) == email).first()
     now = datetime.utcnow()
     if user and user.role == models.Role.admin:
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Les administrateurs se connectent avec leur mot de passe.")
     if not user:
         user = models.User(email=email, password_hash=hash_password(secrets.token_urlsafe(32)),
-                           role=models.Role(data.role))
+                           role=models.Role(role))
         db.add(user)
         db.flush()
-        name = info.get("name") or email.split("@")[0]
-        if data.role == "candidate":
-            parts = name.split(" ", 1)
+        full_name = name or email.split("@")[0]
+        if role == "candidate":
+            parts = full_name.split(" ", 1)
             db.add(models.Candidate(user_id=user.id, first_name=parts[0],
                                     last_name=parts[1] if len(parts) > 1 else ""))
         else:
-            db.add(models.Company(user_id=user.id, name=name))
+            db.add(models.Company(user_id=user.id, name=full_name))
         db.add(models.UserContact(user_id=user.id, channel="email", verified=True, verified_at=now))
     else:
         contact = _contact(db, user)
@@ -205,6 +204,13 @@ def google_login(data: schemas.GoogleLoginIn, request: Request, db: Session = De
     _ensure_not_rejected(db, user)
     ip, ua = _client(request)
     return _session_token(db, user, record_login(db, user, ip, ua), ip, ua)
+
+
+@router.post("/google", response_model=schemas.TokenOut)
+def google_login(data: schemas.GoogleLoginIn, request: Request, db: Session = Depends(get_db)):
+    """Connexion ou inscription avec Google. L'adresse Google étant vérifiée par Google, aucun code OTP n'est demandé."""
+    info = verify_google_credential(data.credential)
+    return social_login(db, request, info["email"], info.get("name"), data.role)
 
 
 @router.post("/otp/request")

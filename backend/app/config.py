@@ -75,7 +75,7 @@ DATA_ENCRYPTION_KEY = os.getenv("DATA_ENCRYPTION_KEY", "").strip()
 BACKUP_ENABLED = os.getenv("BACKUP_ENABLED", "false").strip().lower() == "true"
 BACKUP_HOUR = int(os.getenv("BACKUP_HOUR", "2"))          # heure locale du serveur (UTC sur Render)
 BACKUP_KEEP = int(os.getenv("BACKUP_KEEP", "7"))          # nombre de sauvegardes conservées
-BACKUP_DIR = os.getenv("BACKUP_DIR", "sauvegardes_auto")
+BACKUP_DIR = os.getenv("BACKUP_DIR", "sauvegardes")
 
 RESTORE_PENDING_DIR = os.getenv("RESTORE_PENDING_DIR", "restauration_en_attente")
 
@@ -85,3 +85,11 @@ DATA_ENCRYPTION_KEYS = os.getenv("DATA_ENCRYPTION_KEYS", "").strip()
 
 # Anneau de clés pour les documents d'identité : « id1:clé1,id2:clé2 ». La première chiffre les nouveaux documents.
 KYC_ENCRYPTION_KEYS = os.getenv("KYC_ENCRYPTION_KEYS", "").strip()
+
+# Connexion avec GitHub et LinkedIn (applications à créer chez chaque fournisseur)
+GITHUB_CLIENT_ID = os.getenv("GITHUB_CLIENT_ID", "").strip()
+GITHUB_CLIENT_SECRET = os.getenv("GITHUB_CLIENT_SECRET", "").strip()
+LINKEDIN_CLIENT_ID = os.getenv("LINKEDIN_CLIENT_ID", "").strip()
+LINKEDIN_CLIENT_SECRET = os.getenv("LINKEDIN_CLIENT_SECRET", "").strip()
+PUBLIC_API_URL = os.getenv("PUBLIC_API_URL", "http://localhost:8000").rstrip("/")
+FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173").rstrip("/")

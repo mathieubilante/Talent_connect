@@ -35,7 +35,7 @@ export default function ImportOffers() {
       <p className="muted">{t("import_help")}</p>
       <button type="button" className="link" onClick={downloadTemplate}>{t("import_template")}</button>
       <label style={{ marginTop: 12 }}>Fichier
-        <input type="file" accept=".csv,.xlsx,text/csv" onChange={(e) => { setFile(e.target.files[0] || null); setReport(null); }} />
+        <input type="file" accept=".csv,.xlsx,.ods,.docx,.json,.xml,.yaml,.yml,.zip" onChange={(e) => { setFile(e.target.files[0] || null); setReport(null); }} />
       </label>
       <div className="row gap" style={{ justifyContent: "flex-start" }}>
         <button className="btn-outline" disabled={!file || busy} onClick={() => send(false)}>{t("import_check")}</button>

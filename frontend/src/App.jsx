@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { apiMisconfigured, getRole } from "./api";
 import Chatbot from "./components/Chatbot.jsx";
+import VoiceCommands from "./components/VoiceCommands.jsx";
 import IdleGuard from "./components/IdleGuard.jsx";
 import { OfflineBanner } from "./components/PwaTools.jsx";
 import Navbar from "./components/Navbar.jsx";
@@ -14,6 +15,7 @@ import Analytics from "./components/Analytics.jsx";
 import { PrivacyPage, TermsPage } from "./pages/Legal.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import Settings from "./pages/Settings.jsx";
+import OAuthReturn from "./pages/OAuthReturn.jsx";
 import api from "./api";
 import { t } from "./i18n.js";
 
@@ -91,6 +93,7 @@ export default function App() {
           <Route path="/company" element={<Private role="company"><CompanySpace /></Private>} />
           <Route path="/admin" element={<Private role="admin"><Admin /></Private>} />
           <Route path="/parametres" element={<Settings />} />
+          <Route path="/oauth-retour" element={<OAuthReturn />} />
           <Route path="/confidentialite" element={<PrivacyPage />} />
           <Route path="/conditions" element={<TermsPage />} />
           <Route path="*" element={<NotFound />} />
@@ -102,6 +105,7 @@ export default function App() {
       <CookieBanner />
       <Analytics />
       {role && role !== "admin" && <Chatbot />}
+      <VoiceCommands />
       <SiteFooter />
     </>
   );

@@ -16,3 +16,4 @@ google-auth
 requests
 openpyxl
 argon2-cffi
+pyyaml

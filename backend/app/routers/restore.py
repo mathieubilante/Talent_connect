@@ -22,13 +22,11 @@ class ConfirmIn(BaseModel):
 
 
 def _key():
-    from ..config import DATA_ENCRYPTION_KEYS
-    from ..secure_crypto import parse_keyring
-    if DATA_ENCRYPTION_KEYS:
-        return parse_keyring(DATA_ENCRYPTION_KEYS)
-    if not DATA_ENCRYPTION_KEY:
+    from ..key_provider import keyring_for
+    ring = keyring_for("backup")
+    if not ring:
         raise HTTPException(409, "Restauration impossible : aucune clé de chiffrement n'est définie.")
-    return load_key(DATA_ENCRYPTION_KEY)
+    return ring
 
 
 @router.get("")

@@ -81,7 +81,7 @@ export default function Admin() {
       <div className="card"><h3>{t("ad_accounts_note")}</h3>
         <div className="scroll"><table><thead><tr><th>{t("ad_email")}</th><th>{t("ad_role")}</th><th>{t("bi_status")}</th></tr></thead>
           <tbody>{accounts.map((a) => <tr key={a.user_id}><td>{a.email}</td><td>{a.role}</td>
-            <td><select value={a.status} onChange={(e) => changeStatus(a.user_id, e.target.value)}>
+            <td><select aria-label={t("bi_status")} value={a.status} onChange={(e) => changeStatus(a.user_id, e.target.value)}>
               <option value="pending">{t("bi_pending")}</option><option value="validated">{t("kc_validated")}</option>
               <option value="active">{t("bi_active")}</option><option value="rejected">{t("kc_refused")}</option></select></td></tr>)}</tbody></table></div></div>
       <div className="card"><h3>{t("ad_kyc_review")}</h3>

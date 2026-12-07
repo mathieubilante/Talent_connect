@@ -52,7 +52,7 @@ export default function Chatbot() {
             <div ref={end} />
           </div>
           <form className="chat-input" onSubmit={(e) => { e.preventDefault(); send(); }}>
-            <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Posez votre question…" />
+            <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Posez votre question…" aria-label={t("ch_ask")} />
             <button className="btn" type="submit">Envoyer</button>
           </form>
         </div>

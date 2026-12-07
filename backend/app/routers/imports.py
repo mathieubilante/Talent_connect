@@ -7,8 +7,8 @@ from .. import models
 from ..accounts import get_or_create_account
 from ..billing_rules import offer_limit
 from ..database import get_db
-from ..import_rules import (MAX_IMPORT_BYTES, MAX_ROWS, detect_format, duplicate_key, missing_headers,
-                            read_csv, read_json, read_xlsx, read_xml, validate_row)
+from ..import_rules import (MAX_IMPORT_BYTES, MAX_ROWS, detect_format, duplicate_key, extract_from_zip, missing_headers, read_docx, read_yaml,
+                            read_csv, read_json, read_ods, read_xlsx, read_xml, validate_row)
 from ..security import require_role
 from ..services import notify
 
@@ -25,11 +25,18 @@ async def import_offers(file: UploadFile = File(...), commit: bool = Form(False)
     if len(content) > MAX_IMPORT_BYTES:
         raise HTTPException(413, "Fichier trop volumineux (1 Mo maximum)")
     fmt = detect_format(content)
+    if fmt == "zip":
+        try:
+            content, fmt = extract_from_zip(content)
+        except ValueError as exc:
+            raise HTTPException(400, str(exc))
     if fmt is None:
-        raise HTTPException(400, "Format non accepté : CSV, XLSX, JSON ou XML")
+        raise HTTPException(400, "Format non accepté : CSV, XLSX, ODS, JSON, XML ou archive ZIP")
     try:
-        readers = {"xlsx": read_xlsx, "csv": read_csv, "json": read_json, "xml": read_xml}
+        readers = {"xlsx": read_xlsx, "ods": read_ods, "csv": read_csv, "json": read_json, "xml": read_xml, "yaml": read_yaml, "docx": read_docx}
         headers, rows = readers[fmt](content)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
     except Exception:
         raise HTTPException(400, "Le fichier est illisible ou corrompu")
     missing = missing_headers(headers)

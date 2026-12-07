@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 
 from .. import models
 from ..database import get_db
-from ..export_rules import to_csv_bytes, to_xlsx_bytes
+from ..export_rules import ODS_MIME, to_csv_bytes, to_ods_bytes, to_xlsx_bytes, to_yaml_bytes
 from ..security import require_role
 
 router = APIRouter(prefix="/export", tags=["Exports"])
@@ -28,7 +28,17 @@ def _respond(headers, rows, name: str, fmt: str, sheet: str) -> Response:
         return Response(content=to_xlsx_bytes(headers, rows, sheet),
                         media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                         headers={"Content-Disposition": f'attachment; filename="{name}.xlsx"', "Cache-Control": "no-store"})
-    raise HTTPException(400, "Format inconnu : csv ou xlsx")
+    if fmt == "ods":
+        return Response(content=to_ods_bytes(headers, rows, sheet), media_type=ODS_MIME,
+                        headers={"Content-Disposition": f'attachment; filename="{name}.ods"', "Cache-Control": "no-store"})
+    if fmt == "yaml":
+        try:
+            content = to_yaml_bytes(headers, rows)
+        except ValueError as exc:
+            raise HTTPException(503, str(exc))
+        return Response(content=content, media_type="application/x-yaml; charset=utf-8",
+                        headers={"Content-Disposition": f'attachment; filename="{name}.yaml"', "Cache-Control": "no-store"})
+    raise HTTPException(400, "Format inconnu : csv, xlsx, ods ou yaml")
 
 
 @router.get("/offers")
