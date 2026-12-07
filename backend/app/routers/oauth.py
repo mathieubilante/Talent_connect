@@ -86,6 +86,7 @@ def callback(provider: str, request: Request, code: str = "", state: str = "", e
         token = social_login(db, request, email, name, role)
     except HTTPException as exc:
         return _back_to_site("erreur=" + quote(str(exc.detail)))
-    data = token.model_dump() if hasattr(token, "model_dump") else dict(token)
+    # Dates converties en texte (format identique à la connexion Google) : sinon JSON ne peut pas les écrire
+    data = token.model_dump(mode="json") if hasattr(token, "model_dump") else json.loads(json.dumps(dict(token), default=str))
     payload = base64.urlsafe_b64encode(json.dumps(data).encode()).decode()
     return _back_to_site("r=" + payload)
