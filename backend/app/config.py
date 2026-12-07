@@ -93,3 +93,7 @@ LINKEDIN_CLIENT_ID = os.getenv("LINKEDIN_CLIENT_ID", "").strip()
 LINKEDIN_CLIENT_SECRET = os.getenv("LINKEDIN_CLIENT_SECRET", "").strip()
 PUBLIC_API_URL = os.getenv("PUBLIC_API_URL", "http://localhost:8000").rstrip("/")
 FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173").rstrip("/")
+
+# Copie hors de l'hébergeur (stockage distant HTTPS, optionnel). Les fichiers envoyés sont déjà chiffrés.
+BACKUP_OFFSITE_URL = os.getenv("BACKUP_OFFSITE_URL", "").strip()
+BACKUP_OFFSITE_TOKEN = os.getenv("BACKUP_OFFSITE_TOKEN", "").strip()

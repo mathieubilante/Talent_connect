@@ -64,7 +64,9 @@ def _start_backup() -> None:
     if DATABASE_URL.startswith("postgresql"):
         print("[SAUVEGARDE] base PostgreSQL : utilisez les sauvegardes de l'hébergeur de la base en plus de ce mécanisme.", flush=True)
     from .backup_scheduler import start_scheduler
-    start_scheduler(_collect_backup_files, BACKUP_DIR, keys, BACKUP_HOUR, BACKUP_KEEP)
+    from .config import BACKUP_OFFSITE_URL, BACKUP_OFFSITE_TOKEN
+    start_scheduler(_collect_backup_files, BACKUP_DIR, keys, BACKUP_HOUR, BACKUP_KEEP,
+                    offsite_url=BACKUP_OFFSITE_URL, offsite_token=BACKUP_OFFSITE_TOKEN)
     print(f"[SAUVEGARDE] automatique activée : chaque jour à {BACKUP_HOUR} h, {BACKUP_KEEP} copies conservées.", flush=True)
 
 
@@ -101,7 +103,7 @@ if SEED_DEMO_DATA:
 
 app = FastAPI(title="TalentConnect API",
               description="Plateforme intelligente de recrutement, d'emploi et de gestion des stages",
-              version="1.6.4")
+              version="1.6.5")
 
 app.add_middleware(CORSMiddleware, allow_origins=CORS_ORIGINS,
                    allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
@@ -132,7 +134,7 @@ app.include_router(security_center.admin_router)
 
 @app.get("/", tags=["Santé"])
 def root():
-    return {"app": "TalentConnect API", "version": "1.6.4", "status": "ok", "docs": "/docs"}
+    return {"app": "TalentConnect API", "version": "1.6.5", "status": "ok", "docs": "/docs"}
 
 
 @app.get("/health", tags=["Santé"])

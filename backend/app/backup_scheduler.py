@@ -58,7 +58,8 @@ def prune_old(out_root: str, keep: int) -> int:
     return len(folders)
 
 
-def start_scheduler(collect_files: Callable[[], Dict[str, bytes]], out_root: str, keys, hour: int, keep: int) -> None:
+def start_scheduler(collect_files: Callable[[], Dict[str, bytes]], out_root: str, keys, hour: int, keep: int,
+                    offsite_url: str = "", offsite_token: str = "") -> None:
     """Lance la sauvegarde quotidienne dans un fil d'exécution séparé (sans bloquer le site). « keys » : clé ou anneau."""
 
     def loop():
@@ -69,6 +70,10 @@ def start_scheduler(collect_files: Callable[[], Dict[str, bytes]], out_root: str
                 folder = run_backup(out_root, keys, collect_files())
                 prune_old(out_root, keep)
                 print(f"[SAUVEGARDE] créée et vérifiée : {folder}", flush=True)
+                if offsite_url:
+                    from .offsite import upload_backup
+                    upload_backup(folder, offsite_url, offsite_token)
+                    print("[SAUVEGARDE] copie envoyée hors de l'hébergeur", flush=True)
             except Exception as exc:
                 print(f"[SAUVEGARDE] échec : {exc}", flush=True)
 
